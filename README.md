@@ -1,7 +1,7 @@
 # Aldermere International School: website prototype
 
-An interactive static prototype for **Trường Quốc tế Aldermere**, a fictional bilingual and international school
-in Ho Chi Minh City (age 2 to 18, three pathways, four campuses). The interface is in Vietnamese.
+An interactive static prototype for **Aldermere International School**, a fictional bilingual and international school
+in Ho Chi Minh City (age 2 to 18, three pathways, four campuses). The interface is in English.
 
 The project began as a redesign concept for a real school's website. In December 2026 it was rebuilt as a fictional
 school, so it no longer uses a real organisation's name, people, photos or claims. The repository name and URL are

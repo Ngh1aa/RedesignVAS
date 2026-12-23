@@ -1,19 +1,19 @@
 /* =====================================================================
    ALDERMERE — PROTOTYPE CORE (core.js)
-   Kho dữ liệu sessionStorage, yêu cầu giả lập (có thể mô phỏng lỗi),
-   thành phần dùng chung (dialog, toast, field, lỗi có thể thử lại) và
-   thanh công cụ prototype ở chân trang. Các luồng theo trang nằm trong
+   sessionStorage store, simulated requests (which can be made to fail),
+   shared parts (dialog, toast, field, retryable error) and the
+   prototype toolbar in the footer. Page flows live in
    flows.js.
    ===================================================================== */
 (function () {
   const SEED = window.SCHOOL_SEED;
-  if (!SEED) { console.warn("Aldermere prototype: thiếu data.js"); return; }
+  if (!SEED) { console.warn("Aldermere prototype: data.js is missing"); return; }
 
   const KEY = "aldermere-prototype-v1";
   const FAIL_KEY = "aldermere-prototype-fail-next";
   const clone = (value) => JSON.parse(JSON.stringify(value));
   const listeners = new Set();
-  let memory = null; // dùng khi sessionStorage bị chặn
+  let memory = null; // used when sessionStorage is blocked
 
   /* ---------------- store ---------------- */
   function fresh() { return { version: SEED.version, ...clone(SEED.records) }; }
@@ -24,7 +24,7 @@
         const data = JSON.parse(raw);
         if (data && data.version === SEED.version) return { ...fresh(), ...data };
       }
-    } catch (error) { /* hỏng dữ liệu: khởi tạo lại */ }
+    } catch (error) { /* corrupt data: start again */ }
     if (memory) return memory;
     const data = fresh();
     write(data);
@@ -32,7 +32,7 @@
   }
   function write(data) {
     memory = data;
-    try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (error) { /* chế độ riêng tư */ }
+    try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (error) { /* private mode */ }
   }
   const store = {
     all: read,
@@ -58,7 +58,7 @@
     },
     reset() {
       memory = null;
-      try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(FAIL_KEY); } catch (error) { /* bỏ qua */ }
+      try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(FAIL_KEY); } catch (error) { /* ignore */ }
       write(fresh());
       listeners.forEach((fn) => fn("*"));
     },
@@ -68,16 +68,16 @@
   /* ---------------- simulated network ---------------- */
   const failNext = {
     get() { try { return sessionStorage.getItem(FAIL_KEY) === "1"; } catch (error) { return false; } },
-    set(on) { try { if (on) sessionStorage.setItem(FAIL_KEY, "1"); else sessionStorage.removeItem(FAIL_KEY); } catch (error) { /* bỏ qua */ } syncFailToggles(); },
+    set(on) { try { if (on) sessionStorage.setItem(FAIL_KEY, "1"); else sessionStorage.removeItem(FAIL_KEY); } catch (error) { /* ignore */ } syncFailToggles(); },
   };
   function request(work, { delay = 700 } = {}) {
-    // Cờ lỗi được đọc ngay khi yêu cầu bắt đầu, nên yêu cầu đang chạy dở không "ăn" mất cờ vừa bật.
+    // The failure flag is read when a request starts, so one already running cannot use it up.
     const shouldFail = failNext.get();
     if (shouldFail) failNext.set(false);
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         if (shouldFail) {
-          reject(new Error("Không kết nối được tới máy chủ tuyển sinh. Dữ liệu bạn nhập vẫn được giữ nguyên."));
+          reject(new Error("We could not reach the school's server. What you typed has been kept."));
           return;
         }
         try { resolve(work ? work() : null); } catch (error) { reject(error); }
@@ -97,31 +97,32 @@
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const money = (value) => `${Math.round(value).toLocaleString("vi-VN")} ₫`;
-  const millions = (value) => `${(Math.round(value / 100000) / 10).toLocaleString("vi-VN")} triệu ₫`;
-  const WEEKDAYS = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  const money = (value) => `₫${Math.round(value).toLocaleString("en-GB")}`;
+  const millions = (value) => `₫${(Math.round(value / 100000) / 10).toLocaleString("en-GB")} million`;
+  const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const parseDate = (iso) => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); };
   const isoDate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-  const dateVi = (iso) => { if (!iso) return ""; const d = parseDate(iso); return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; };
-  const dateLong = (iso) => { if (!iso) return ""; const d = parseDate(iso); return `${WEEKDAYS[d.getDay()]}, ${dateVi(iso)}`; };
-  const stamp = (isoTime) => { if (!isoTime) return ""; const d = new Date(isoTime); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} ngày ${dateVi(isoDate(d))}`; };
+  const dateVi = (iso) => { if (!iso) return ""; const d = parseDate(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const dateLong = (iso) => { if (!iso) return ""; const d = parseDate(iso); return `${WEEKDAYS[d.getDay()]} ${dateVi(iso)}`; };
+  const stamp = (isoTime) => { if (!isoTime) return ""; const d = new Date(isoTime); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} on ${dateVi(isoDate(d))}`; };
 
   /* ---------------- lookup helpers ---------------- */
   const campus = (id) => SEED.campuses.find((item) => item.id === id) || null;
   const programme = (id) => SEED.programmes.find((item) => item.id === id) || null;
   const grade = (id) => SEED.grades.find((item) => item.id === id) || null;
   const band = (id) => SEED.tuition.bands.find((item) => item.id === id) || null;
-  const BAND_LEVELS = { "mam-non": ["mam-non"], "1-5": ["tieu-hoc"], "6-8": ["thcs"], "9-12": ["thcs", "thpt"] };
+  const BAND_LEVELS = { "early-years": ["early-years"], "1-5": ["primary"], "6-8": ["lower"], "9-12": ["lower", "upper"] };
 
   /* ---------------- tuition ---------------- */
   function tuitionEstimate({ band: bandId, programme: programmeId, campus: campusId, plan = "two", sibling = "none", extras = [] }) {
     const T = SEED.tuition;
     const b = band(bandId); const p = programme(programmeId); const c = campus(campusId);
     const planInfo = T.plans.find((item) => item.id === plan) || T.plans[1];
-    if (!b || !p || !c) return { valid: false, reason: "Chọn đủ cấp lớp, lộ trình và cơ sở để xem ước tính." };
+    if (!b || !p || !c) return { valid: false, reason: "Choose a grade, pathway and campus to see an estimate." };
     const levels = BAND_LEVELS[b.id];
-    if (!levels.some((level) => p.levels.includes(level))) return { valid: false, reason: `${p.code} chưa áp dụng cho ${b.label}. Hãy chọn Heritage hoặc Horizon.` };
-    if (!levels.some((level) => c.levels.includes(level))) return { valid: false, reason: `Cơ sở ${c.name} chưa có ${b.label}. Hãy chọn ${SEED.campuses.filter((x) => levels.some((l) => x.levels.includes(l))).map((x) => x.name).join(" hoặc ")}.` };
+    if (!levels.some((level) => p.levels.includes(level))) return { valid: false, reason: `${p.code} is not offered in ${b.label}. Choose Heritage or Horizon.` };
+    if (!levels.some((level) => c.levels.includes(level))) return { valid: false, reason: `${c.name} does not teach ${b.label}. Choose ${SEED.campuses.filter((x) => levels.some((l) => x.levels.includes(l))).map((x) => x.name).join(" or ")}.` };
     const base = b.base * (T.programmeFactor[p.id] || 1) + (T.campusOffset[c.id] || 0);
     const annual = base * planInfo.factor;
     const discount = annual * (T.siblingDiscount[sibling] || 0);
@@ -198,7 +199,7 @@
       document.body.appendChild(dialogHost);
     }
     const lastFocus = document.activeElement;
-    dialogHost.innerHTML = `<div class="dialog-backdrop" data-vp-close></div><section class="dialog-panel vp-dialog-panel${wide ? " is-wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="${labelledBy}"><header><div>${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<h2 id="${labelledBy}">${esc(title)}</h2></div><button type="button" data-vp-close aria-label="Đóng">×</button></header><div class="vp-dialog-body">${body}</div></section>`;
+    dialogHost.innerHTML = `<div class="dialog-backdrop" data-vp-close></div><section class="dialog-panel vp-dialog-panel${wide ? " is-wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="${labelledBy}"><header><div>${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<h2 id="${labelledBy}">${esc(title)}</h2></div><button type="button" data-vp-close aria-label="Close">×</button></header><div class="vp-dialog-body">${body}</div></section>`;
     dialogHost.hidden = false;
     document.documentElement.classList.add("dialog-open");
     const onKey = (event) => { if (event.key === "Escape") close(); };
@@ -218,12 +219,12 @@
     return { root: $(".vp-dialog-body", dialogHost), close };
   }
 
-  function confirmDialog({ title, message, confirmLabel = "Xác nhận", cancelLabel = "Giữ nguyên", danger = false, extra = "" }) {
+  function confirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel = "Keep it", danger = false, extra = "" }) {
     return new Promise((resolve) => {
       let answered = false;
       const { root, close } = openDialog({
         title,
-        eyebrow: "Xác nhận",
+        eyebrow: "Confirm",
         body: `<p class="vp-dialog-text">${esc(message)}</p>${extra}<div class="vp-actions"><button type="button" class="btn ${danger ? "btn-primary" : "btn-primary"}" data-vp-confirm>${esc(confirmLabel)}</button><button type="button" class="btn btn-outline" data-vp-cancel>${esc(cancelLabel)}</button></div>`,
         onClose: () => { if (!answered) resolve(null); },
       });
@@ -274,12 +275,12 @@
     return !first;
   }
   const rules = {
-    required: (label) => (value) => (value ? "" : `Vui lòng nhập ${label}.`),
-    choose: (label) => (value) => (value ? "" : `Vui lòng chọn ${label}.`),
-    phone: (optional) => (value) => { const v = String(value || "").replace(/[\s.]/g, ""); if (!v) return optional ? "" : "Vui lòng nhập số điện thoại."; return /^0\d{9,10}$/.test(v) ? "" : "Số điện thoại cần 10–11 chữ số và bắt đầu bằng 0."; },
-    email: (optional) => (value) => { if (!value) return optional ? "" : "Vui lòng nhập email."; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? "" : "Email chưa đúng định dạng, ví dụ ten@vidu.com."; },
-    consent: (value) => (value ? "" : "Vui lòng xác nhận đồng ý để tiếp tục."),
-    minLength: (n, label) => (value) => (String(value || "").length >= n ? "" : `${label} cần ít nhất ${n} ký tự.`),
+    required: (label) => (value) => (value ? "" : `Enter ${label}.`),
+    choose: (label) => (value) => (value ? "" : `Choose ${label}.`),
+    phone: (optional) => (value) => { const v = String(value || "").replace(/[\s.]/g, ""); if (!v) return optional ? "" : "Enter a phone number."; return /^0\d{9,10}$/.test(v) ? "" : "Enter a Vietnamese number: 10 or 11 digits, starting with 0."; },
+    email: (optional) => (value) => { if (!value) return optional ? "" : "Enter an email address."; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? "" : "Check the email address. It should look like name@example.com."; },
+    consent: (value) => (value ? "" : "Tick the box to continue."),
+    minLength: (n, label) => (value) => (String(value || "").length >= n ? "" : `${label} needs at least ${n} characters.`),
   };
   const FILE_OK = /\.(pdf|jpe?g|png|docx?)$/i;
   function fileNames(input, allowed = FILE_OK) {
@@ -289,7 +290,7 @@
     return { good, bad };
   }
 
-  function busy(button, on, label = "Đang gửi…") {
+  function busy(button, on, label = "Sending…") {
     if (!button) return;
     if (on) {
       button.dataset.vpLabel = button.innerHTML;
@@ -302,16 +303,16 @@
       if (button.dataset.vpLabel) button.innerHTML = button.dataset.vpLabel;
     }
   }
-  function errorBox(message, retryLabel = "Thử lại") {
-    return `<div class="vp-alert is-error" role="alert"><div><strong>Chưa gửi được</strong><p>${esc(message)}</p></div><button type="button" class="btn btn-outline" data-vp-retry>${esc(retryLabel)}</button></div>`;
+  function errorBox(message, retryLabel = "Try again") {
+    return `<div class="vp-alert is-error" role="alert"><div><strong>Not sent yet</strong><p>${esc(message)}</p></div><button type="button" class="btn btn-outline" data-vp-retry>${esc(retryLabel)}</button></div>`;
   }
-  const PROTOTYPE_NOTE = "Đây là bản prototype: chưa có thông tin nào được gửi tới Aldermere. Dữ liệu chỉ lưu tạm trong tab trình duyệt này và sẽ mất khi đóng tab hoặc đặt lại dữ liệu demo.";
+  const PROTOTYPE_NOTE = "This is a prototype, so nothing has been sent. Your details stay in this browser tab and disappear when you close it or reset the demo.";
   const prototypeNote = () => `<p class="vp-proto-note">${esc(PROTOTYPE_NOTE)}</p>`;
-  const loadingBlock = (label = "Đang tải…") => `<div class="vp-loading" role="status"><span class="vp-spinner" aria-hidden="true"></span><span>${esc(label)}</span></div>`;
+  const loadingBlock = (label = "Loading…") => `<div class="vp-loading" role="status"><span class="vp-spinner" aria-hidden="true"></span><span>${esc(label)}</span></div>`;
   const emptyBlock = (title, text, action = "") => `<div class="vp-empty"><strong>${esc(title)}</strong><p>${esc(text)}</p>${action}</div>`;
 
   function statusChip(status) {
-    const map = { draft: ["Bản nháp", "is-draft"], submitted: ["Đã nộp", "is-ok"], confirmed: ["Đã xác nhận", "is-ok"], withdrawn: ["Đã rút", "is-muted"], cancelled: ["Đã hủy", "is-muted"], received: ["Đã nhận", "is-ok"] };
+    const map = { draft: ["Draft", "is-draft"], submitted: ["Submitted", "is-ok"], confirmed: ["Confirmed", "is-ok"], withdrawn: ["Withdrawn", "is-muted"], cancelled: ["Cancelled", "is-muted"], received: ["Received", "is-ok"] };
     const [label, cls] = map[status] || [status, ""];
     return `<span class="vp-chip ${cls}">${esc(label)}</span>`;
   }
@@ -346,18 +347,18 @@
       if (footer) footer.insertAdjacentElement("afterbegin", bar); else document.body.appendChild(bar);
     }
     const c = counts();
-    bar.innerHTML = `<div class="wrap vp-toolbar-inner"><div class="vp-toolbar-copy"><strong id="vpToolbarTitle">Bản prototype chạy trên trình duyệt</strong><p>Hồ sơ, lịch hẹn và đơn bạn tạo chỉ lưu trong tab này. Không có thông tin nào được gửi tới Aldermere.</p></div><div class="vp-toolbar-actions"><a href="${BASE}tuyen-sinh/#ho-so-cua-toi">Hồ sơ của tôi <b data-vp-count="apps">${c.apps}</b></a><a href="${BASE}dat-lich-tham-quan/#lich-cua-toi">Lịch của tôi <b data-vp-count="tours">${c.tours}</b></a><label class="vp-switch"><input type="checkbox" data-vp-fail /> <span>Mô phỏng lỗi ở lần gửi tiếp theo</span></label><button type="button" class="vp-reset" data-vp-reset>Đặt lại dữ liệu demo</button></div></div>`;
+    bar.innerHTML = `<div class="wrap vp-toolbar-inner"><div class="vp-toolbar-copy"><strong id="vpToolbarTitle">This prototype runs in your browser</strong><p>Applications, visits and messages stay in this tab. Nothing is sent anywhere.</p></div><div class="vp-toolbar-actions"><a href="${BASE}admissions/#my-applications">My applications <b data-vp-count="apps">${c.apps}</b></a><a href="${BASE}book-a-visit/#my-visits">My visits <b data-vp-count="tours">${c.tours}</b></a><label class="vp-switch"><input type="checkbox" data-vp-fail /> <span>Make the next request fail</span></label><button type="button" class="vp-reset" data-vp-reset>Reset demo data</button></div></div>`;
     syncFailToggles();
     $("[data-vp-fail]", bar).addEventListener("change", (event) => {
       failNext.set(event.target.checked);
-      toast(event.target.checked ? "Lần gửi tiếp theo sẽ báo lỗi để bạn thử luồng khôi phục." : "Đã tắt mô phỏng lỗi.");
+      toast(event.target.checked ? "The next request will fail, so you can see how recovery works." : "Requests will work normally again.");
     });
     $("[data-vp-reset]", bar).addEventListener("click", async () => {
-      const ok = await confirmDialog({ title: "Đặt lại dữ liệu demo?", message: "Mọi hồ sơ, lịch tham quan, đơn ứng tuyển và kết quả đã lưu trong tab này sẽ bị xóa và quay về dữ liệu ban đầu.", confirmLabel: "Đặt lại dữ liệu", danger: true });
+      const ok = await confirmDialog({ title: "Reset demo data?", message: "This clears every application, visit and saved result in this tab.", confirmLabel: "Reset data", danger: true });
       if (!ok) return;
       store.reset();
-      try { sessionStorage.setItem("aldermere-prototype-flash", "Đã đặt lại dữ liệu demo."); } catch (error) { /* bỏ qua */ }
-      // Bỏ tham số truy vấn (mã hồ sơ, bài viết…) rồi tải lại để mọi luồng vẽ lại từ dữ liệu gốc.
+      try { sessionStorage.setItem("aldermere-prototype-flash", "Demo data has been reset."); } catch (error) { /* ignore */ }
+      // Drop query parameters, then reload so every flow is drawn from the seed again.
       const url = new URL(window.location.href);
       url.search = "";
       history.replaceState(null, "", url.toString());
@@ -374,7 +375,7 @@
     try {
       const message = sessionStorage.getItem("aldermere-prototype-flash");
       if (message) { sessionStorage.removeItem("aldermere-prototype-flash"); setTimeout(() => toast(message), 300); }
-    } catch (error) { /* bỏ qua */ }
+    } catch (error) { /* ignore */ }
   }
 
   /* ---------------- flows registry ---------------- */
@@ -387,7 +388,7 @@
   };
 
   window.SchoolProto = {
-    SEED, store, request, failNext, ref, esc, $, $$, money, millions, dateVi, dateLong, stamp, isoDate, parseDate,
+    SEED, store, request, failNext, ref, esc, $, $$, money, millions, MONTHS, dateVi, dateLong, stamp, isoDate, parseDate,
     campus, programme, grade, band, BAND_LEVELS, tuitionEstimate, tourDates, slotState, dayIsFull, nextOpenSlots,
     toast, openDialog, confirmDialog, field, check, rules, fileNames, FILE_OK, busy, errorBox, prototypeNote, PROTOTYPE_NOTE,
     loadingBlock, emptyBlock, statusChip, params, setParam, BASE, flow, route,
@@ -406,7 +407,7 @@
       }
     });
   }
-  /* flows.js đăng ký các luồng rồi gọi SchoolProto.boot() ở cuối file. */
+  /* flows.js registers the flows, then calls SchoolProto.boot() at the end. */
   window.SchoolProto.boot = () => {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
     else boot();

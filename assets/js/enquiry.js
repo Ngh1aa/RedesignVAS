@@ -1,4 +1,4 @@
-/* Trang Tuyển sinh: form nhận tư vấn (ba nhu cầu, kiểm tra dữ liệu, lưu tạm trong tab). */
+/* Admissions page: enquiry form (three needs, validation, saved in the tab). */
 (function () {
 const esc = window.esc;
 const DATA = window.SCHOOL_DATA;
@@ -10,9 +10,9 @@ const visitFields = document.getElementById("visitFields");
 const formError = document.getElementById("formError");
 const formMsg = document.getElementById("formMsg");
 const intentCopy = {
-  inquire: "Dành cho gia đình đang tìm hiểu chương trình, cấp học hoặc cơ sở phù hợp.",
-  visit: "Gửi mong muốn tham quan để được gọi lại, hoặc chọn ngay khung giờ còn trống tại trang Đặt lịch tham quan.",
-  apply: "Gửi nhu cầu dự tuyển để được hướng dẫn, hoặc nộp hồ sơ đầy đủ ở mục Hồ sơ dự tuyển trực tuyến phía trên.",
+  inquire: "For families still weighing up pathways, grades or campuses.",
+  visit: "Ask us to call you back, or pick a time yourself on the booking page.",
+  apply: "Ask for help with applying, or complete the online application above.",
 };
 const query = new URLSearchParams(window.location.search);
 const canonicalValue = (value) => String(value || "").trim().toLowerCase();
@@ -27,17 +27,17 @@ const state = { grade: query.get("grade") || "", program: contextProgramme?.id |
 function applyContext() {
   if (state.campus) form.elements.campus.value = state.campus;
   if (state.program) form.elements.program.value = state.program;
-  if (state.grade) form.elements.student.value = state.grade === "mam-non" ? "Mầm non" : state.grade === "1-5" ? "Lớp 1–5" : state.grade === "6-8" ? "Lớp 6–8" : "Lớp 9–12";
+  if (state.grade) form.elements.student.value = state.grade === "early-years" ? "Early Years" : state.grade === "1-5" ? "Grades 1–5" : state.grade === "6-8" ? "Grades 6–8" : "Grades 9–12";
 }
 function setIntent(next) {
   intent = next;
   document.querySelectorAll("[data-intent]").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.intent === intent)));
   intentDescription.textContent = intentCopy[intent];
-  if (intent === "visit") intentDescription.insertAdjacentHTML("beforeend", ' <a href="../dat-lich-tham-quan/">Chọn khung giờ →</a>');
-  if (intent === "apply") intentDescription.insertAdjacentHTML("beforeend", ' <a href="#ung-tuyen">Mở hồ sơ trực tuyến →</a>');
+  if (intent === "visit") intentDescription.insertAdjacentHTML("beforeend", ' <a href="../book-a-visit/">Choose a time</a>');
+  if (intent === "apply") intentDescription.insertAdjacentHTML("beforeend", ' <a href="#apply">Open the application</a>');
   visitFields.hidden = intent !== "visit";
   form.elements.intentReason.value = intent === "visit" ? "visit" : intent === "apply" ? "apply" : "";
-  form.querySelector("button[type=submit]").innerHTML = `${intent === "visit" ? "Gửi yêu cầu tham quan" : intent === "apply" ? "Bắt đầu dự tuyển" : "Gửi nhu cầu"} <span aria-hidden="true">→</span>`;
+  form.querySelector("button[type=submit]").innerHTML = `${intent === "visit" ? "Request a visit" : intent === "apply" ? "Start applying" : "Send"} <span aria-hidden="true">→</span>`;
 }
 document.querySelectorAll("[data-intent]").forEach((button) => button.addEventListener("click", () => { setIntent(button.dataset.intent); track("admissions_intent_select", { intent }); }));
 applyContext();
@@ -87,7 +87,7 @@ const transmitLead = async (lead) => {
   }
   const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(lead), keepalive: true });
   if (!response.ok) throw new Error(`Admissions endpoint returned ${response.status}`);
-  return { status: "remote", message: "Thông tin đã được chuyển tới hệ thống tuyển sinh." };
+  return { status: "remote", message: "Your details have reached Admissions." };
 };
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -97,28 +97,28 @@ form.addEventListener("submit", (event) => {
   const email = form.elements.email;
   const reason = form.elements.intentReason;
   const consent = form.elements.consent;
-  if (!name.value.trim()) return showError("Vui lòng nhập tên phụ huynh.", name);
-  if (!/^0\d{8,10}$/.test(phone.value.replace(/\s+/g, ""))) return showError("Vui lòng nhập số điện thoại gồm 9–11 chữ số và bắt đầu bằng 0.", phone);
-  if (email.value && !email.validity.valid) return showError("Vui lòng kiểm tra lại địa chỉ email.", email);
-  if (!reason.value) return showError("Vui lòng chọn nhu cầu của gia đình.", reason);
-  if (intent === "visit" && !form.elements.campus.value) return showError("Vui lòng chọn cơ sở muốn tham quan.", form.elements.campus);
-  if (intent === "visit" && !form.elements.date.value) return showError("Vui lòng chọn ngày mong muốn.", form.elements.date);
-  if (intent === "visit" && !form.elements.time.value) return showError("Vui lòng chọn khung giờ mong muốn.", form.elements.time);
-  if (intent === "apply" && !form.elements.program.value) return showError("Vui lòng chọn lộ trình quan tâm.", form.elements.program);
-  if (!consent.checked) return showError("Vui lòng xác nhận đồng ý để Aldermere liên hệ.", consent);
+  if (!name.value.trim()) return showError("Enter the parent's name.", name);
+  if (!/^0\d{8,10}$/.test(phone.value.replace(/\s+/g, ""))) return showError("Enter a Vietnamese number: 9 to 11 digits, starting with 0.", phone);
+  if (email.value && !email.validity.valid) return showError("Check the email address.", email);
+  if (!reason.value) return showError("Choose what you would like to ask about.", reason);
+  if (intent === "visit" && !form.elements.campus.value) return showError("Choose the campus you would like to visit.", form.elements.campus);
+  if (intent === "visit" && !form.elements.date.value) return showError("Choose a preferred day.", form.elements.date);
+  if (intent === "visit" && !form.elements.time.value) return showError("Choose a preferred time.", form.elements.time);
+  if (intent === "apply" && !form.elements.program.value) return showError("Choose a pathway.", form.elements.program);
+  if (!consent.checked) return showError("Tick the box so Aldermere may contact you.", consent);
   const submit = form.querySelector("button[type=submit]");
   submit.disabled = true;
-  submit.innerHTML = '<span class="vp-spinner" aria-hidden="true"></span> Đang gửi…';
+  submit.innerHTML = '<span class="vp-spinner" aria-hidden="true"></span> Sending…';
   form.setAttribute("aria-busy", "true");
   const lead = buildLeadPayload();
-  lead.ref = window.SchoolProto ? window.SchoolProto.ref("TV") : `TV-${Date.now()}`;
+  lead.ref = window.SchoolProto ? window.SchoolProto.ref("EN") : `TV-${Date.now()}`;
   transmitLead(lead).then((result) => {
     lead.transmission = result.status;
     lead.transmittedAt = new Date().toISOString();
         form.querySelectorAll("input, select, textarea, button, .form-progress, .intent-switch, .intent-description").forEach((control) => { control.hidden = true; });
     formMsg.hidden = false;
-    const title = intent === "visit" ? "Đã nhận yêu cầu tham quan Aldermere." : intent === "apply" ? "Đã bắt đầu hồ sơ dự tuyển." : "Đã nhận nhu cầu tư vấn.";
-    formMsg.innerHTML = `<strong>${title}</strong><span>Mã yêu cầu: <b data-ref>${esc(lead.ref)}</b></span><span class="form-proto-note">${esc(result.message)}</span><span>Khi kết nối hệ thống thật, chúng tôi sẽ dùng lựa chọn <b>${esc(lead.preferences.programmeCode || "chương trình phù hợp")}</b>${lead.preferences.campusName ? ` tại <b>${esc(lead.preferences.campusName)}</b>` : ""} để chuẩn bị bước tiếp theo.</span><span class="success-actions"><a class="btn btn-light" href="../find-my-path/?grade=${encodeURIComponent(state.grade || "3")}&program=${encodeURIComponent(state.program || "horizon")}">Xem lại lộ trình</a><a class="btn btn-outline-light" href="../co-so/#tim-co-so">Xem cơ sở</a><a class="btn btn-outline-light" href="#hoc-phi">Ước tính học phí</a><button type="button" class="btn btn-outline-light" id="leadAgain">Gửi nhu cầu khác</button></span>`;
+    const title = intent === "visit" ? "We have your visit request." : intent === "apply" ? "Your application has been started." : "We have your question.";
+    formMsg.innerHTML = `<strong>${title}</strong><span>Reference: <b data-ref>${esc(lead.ref)}</b></span><span class="form-proto-note">${esc(result.message)}</span><span>On a live site, Admissions would prepare for your first conversation about <b>${esc(lead.preferences.programmeCode || "the three pathways")}</b>${lead.preferences.campusName ? ` at <b>${esc(lead.preferences.campusName)}</b>` : ""}.</span><span class="success-actions"><a class="btn btn-light" href="../find-my-path/?grade=${encodeURIComponent(state.grade || "3")}&program=${encodeURIComponent(state.program || "horizon")}">Review pathways</a><a class="btn btn-outline-light" href="../campuses/#find-a-campus">See campuses</a><a class="btn btn-outline-light" href="#fees">Estimate fees</a><button type="button" class="btn btn-outline-light" id="leadAgain">Send another</button></span>`;
     document.getElementById("leadAgain").addEventListener("click", () => {
       form.reset();
       form.querySelectorAll("input, select, textarea, button, .form-progress, .intent-switch, .intent-description, .phase3-form-meter").forEach((control) => { control.hidden = false; });
@@ -133,10 +133,10 @@ form.addEventListener("submit", (event) => {
     form.removeAttribute("aria-busy");
   }).catch((error) => {
     console.warn("Admissions transmission failed", error.message);
-    formError.textContent = `${error.message || "Chưa thể gửi yêu cầu."} Thông tin bạn nhập vẫn còn nguyên, hãy bấm gửi lại.`;
+    formError.textContent = `${error.message || "We could not send this."} Your answers are still here, so press send again.`;
     formError.hidden = false;
     submit.disabled = false;
-    submit.textContent = intent === "visit" ? "Gửi yêu cầu tham quan" : intent === "apply" ? "Bắt đầu dự tuyển" : "Gửi nhu cầu";
+    submit.textContent = intent === "visit" ? "Request a visit" : intent === "apply" ? "Start applying" : "Send";
     form.removeAttribute("aria-busy");
   });
 });

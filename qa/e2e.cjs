@@ -17,7 +17,7 @@ const ONLY = args.includes("--only") ? args[args.indexOf("--only") + 1] : "";
 const HEADED = args.includes("--headed");
 const T = 30000;
 
-const MAIN_PAGES = ["", "ve-truong/", "chuong-trinh/", "co-so/", "co-so-thao-dien/", "tuyen-sinh/", "tin-tuc/", "doi-song/", "find-my-path/", "hoc-bong/", "cuu-hoc-sinh/", "tu-van-huong-nghiep/", "ho-tro-hoc-sinh/", "tuyen-dung/", "lien-he/", "dat-lich-tham-quan/"];
+const MAIN_PAGES = ["", "about/", "programmes/", "campuses/", "thao-dien-campus/", "admissions/", "news/", "school-life/", "find-my-path/", "scholarships/", "alumni/", "university-counselling/", "student-support/", "careers/", "contact/", "book-a-visit/"];
 const DOC_PAGES = ["design-system/", "sitemap/"];
 const IGNORE_CONSOLE = /Failed to load resource|net::ERR|Transition was aborted|UI Feedback Tool unavailable/;
 
@@ -99,14 +99,14 @@ test("pages: no console errors, no href=#, prototype toolbar", async () => {
 
 test("admissions: multi-step application, draft, persistence, submit, view, withdraw, not-found", async () => {
   const page = await newPage();
-  await go(page, "tuyen-sinh/#ung-tuyen");
+  await go(page, "admissions/#apply");
   await page.waitForSelector("#myApplications .vp-empty");
-  assert.match(await text(page, "#myApplications"), /Chưa có hồ sơ nào/);
+  assert.match(await text(page, "#myApplications"), /No applications yet/);
 
   // step 1 validation
   await page.click("#applyApp [data-next]");
   await page.waitForSelector("#applyApp .vp-error:not([hidden])");
-  assert.match(await text(page, "#applyApp [data-field=studentName] .vp-error"), /họ tên học sinh/);
+  assert.match(await text(page, "#applyApp [data-field=studentName] .vp-error"), /student's full name/);
   await page.fill("#applyApp [name=studentName]", "Nguyễn Minh An");
   await page.fill("#applyApp [name=dob]", "2018-05-10");
   await page.selectOption("#applyApp [name=grade]", "g3");
@@ -116,7 +116,7 @@ test("admissions: multi-step application, draft, persistence, submit, view, with
   await page.fill("#applyApp [name=parentName]", "Nguyễn Văn Bình");
   await page.selectOption("#applyApp [name=relation]", "bo");
   await page.fill("#applyApp [name=phone]", "12345");
-  await page.fill("#applyApp [name=email]", "binh@vidu.com");
+  await page.fill("#applyApp [name=email]", "binh@example.com");
   await page.click("#applyApp [data-next]");
   await page.waitForSelector("#applyApp [data-field=phone] .vp-error:not([hidden])");
   await page.fill("#applyApp [name=phone]", "0912 345 678");
@@ -128,7 +128,7 @@ test("admissions: multi-step application, draft, persistence, submit, view, with
   await page.selectOption("#applyApp [name=startTerm]", { index: 2 });
   // save draft
   await page.click("#applyApp [data-save-draft]");
-  await toastSays(page, /Đã lưu nháp HS-/);
+  await toastSays(page, /Draft AP-/);
   await page.waitForSelector("#myApplications .vp-record .vp-chip.is-draft");
   // persistence across reload
   await reload(page);
@@ -158,14 +158,14 @@ test("admissions: multi-step application, draft, persistence, submit, view, with
   await page.waitForSelector("#applyApp [data-submit][aria-busy=true]");
   await page.waitForSelector("#applyApp [data-app-ref]", { timeout: T });
   const ref = (await text(page, "#applyApp [data-app-ref]")).trim();
-  assert.match(ref, /^HS-\d{2}[A-Z0-9]{5}$/);
-  assert.match(await text(page, "#applyApp .vp-success"), /prototype.*chưa có thông tin nào được gửi/i);
+  assert.match(ref, /^AP-\d{2}[A-Z0-9]{5}$/);
+  assert.match(await text(page, "#applyApp .vp-success"), /prototype.*nothing has been sent/i);
   await page.waitForSelector(`#myApplications [data-ref="${ref}"] .vp-chip.is-ok`);
 
   // view detail
   await page.click(`#myApplications [data-view="${ref}"]`);
   await page.waitForSelector("#vpDialog:not([hidden]) .vp-dl");
-  assert.match(page.url(), new RegExp(`ho-so=${ref}`));
+  assert.match(page.url(), new RegExp(`application=${ref}`));
   await page.keyboard.press("Escape");
   await page.waitForSelector("#vpDialog", { state: "hidden" });
 
@@ -174,11 +174,11 @@ test("admissions: multi-step application, draft, persistence, submit, view, with
   await page.waitForSelector("#applyApp form[data-step='0']");
   await page.fill("#applyApp [name=studentName]", "Trần Bảo Ngọc");
   await page.click("#applyApp [data-save-draft]");
-  await toastSays(page, /Đã lưu nháp/);
+  await toastSays(page, /Draft .* saved/);
   await page.click("#applyApp [data-new-app]");
   await page.waitForFunction(() => document.querySelector("#applyApp [name=studentName]")?.value === "");
   await page.click("#myApplications [data-edit]");
-  await page.waitForSelector("#applyApp .vp-banner:has-text('Đang chỉnh sửa bản nháp')");
+  await page.waitForSelector("#applyApp .vp-banner:has-text('Editing draft')");
   assert.equal(await page.inputValue("#applyApp [name=studentName]"), "Trần Bảo Ngọc");
   await page.fill("#applyApp [name=studentName]", "Trần Bảo Ngọc Anh");
   await page.click("#applyApp [data-save-draft]");
@@ -186,13 +186,13 @@ test("admissions: multi-step application, draft, persistence, submit, view, with
 
   // withdraw the submitted application
   await page.click(`#myApplications [data-withdraw="${ref}"]`);
-  await page.selectOption("#vpDialog select[name=reason]", "Đã chọn trường khác");
+  await page.selectOption("#vpDialog select[name=reason]", "Chose another school");
   await confirmDialog(page);
   await page.waitForSelector(`#myApplications [data-ref="${ref}"] .vp-chip.is-muted`);
-  assert.match(await text(page, `#myApplications [data-ref="${ref}"]`), /Đã rút/);
+  assert.match(await text(page, `#myApplications [data-ref="${ref}"]`), /Withdrawn/);
 
   // not-found deep link
-  await go(page, "tuyen-sinh/?ho-so=HS-26ZZZZZ#ho-so-cua-toi");
+  await go(page, "admissions/?application=AP-26ZZZZZ#my-applications");
   await page.waitForSelector("#myApplications [data-not-found]");
   await page.click("#myApplications [data-clear-ref]");
   await page.waitForSelector("#myApplications [data-not-found]", { state: "detached" });
@@ -201,27 +201,27 @@ test("admissions: multi-step application, draft, persistence, submit, view, with
 
 test("admissions: failure simulation shows recoverable error, retry succeeds", async () => {
   const page = await newPage();
-  await go(page, "tuyen-sinh/#ung-tuyen");
+  await go(page, "admissions/#apply");
   await page.fill("#applyApp [name=studentName]", "Lê Gia Huy");
   await page.check("#vpToolbar [data-vp-fail]");
-  await toastSays(page, /báo lỗi/);
+  await toastSays(page, /will fail/);
   await page.click("#applyApp [data-save-draft]");
   await page.waitForSelector("#applyApp .vp-alert.is-error [data-vp-retry]");
   assert.equal(await page.inputValue("#applyApp [name=studentName]"), "Lê Gia Huy");
   assert.equal(await page.isChecked("#vpToolbar [data-vp-fail]"), false);
   await page.click("#applyApp [data-vp-retry]");
-  await toastSays(page, /Đã lưu nháp/);
+  await toastSays(page, /Draft .* saved/);
   await page.waitForSelector("#myApplications .vp-chip.is-draft");
   await page.context().close();
 });
 
 test("admissions: tuition estimate calculator and prefill into application", async () => {
   const page = await newPage();
-  await go(page, "tuyen-sinh/#hoc-phi");
-  await page.selectOption("#tcBand", "mam-non");
+  await go(page, "admissions/#fees");
+  await page.selectOption("#tcBand", "early-years");
   await page.selectOption("#tcProgramme", "global");
   await page.waitForSelector("#tcResult [data-tc-reason]");
-  assert.match(await text(page, "#tcResult"), /chưa khả dụng/);
+  assert.match(await text(page, "#tcResult"), /not available/);
   await page.selectOption("#tcBand", "1-5");
   await page.selectOption("#tcProgramme", "horizon");
   await page.selectOption("#tcCampus", "thao-dien");
@@ -230,7 +230,7 @@ test("admissions: tuition estimate calculator and prefill into application", asy
   await page.check("#tuitionEstimator input[value=meal]");
   await page.waitForSelector("#tcResult [data-tc-total]");
   // (420,000,000 × 1.16 + 20,000,000) × 0.97 = 491,984,000; −5% = 467,384,800; + 18,000,000 meal = 485,384,800
-  assert.match(await text(page, "#tcResult [data-tc-total]"), /485\.384\.800/);
+  assert.match(await text(page, "#tcResult [data-tc-total]"), /485,384,800/);
   await reload(page);
   await page.waitForSelector("#tcResult [data-tc-total]");
   assert.equal(await page.inputValue("#tcSibling"), "one");
@@ -242,7 +242,7 @@ test("admissions: tuition estimate calculator and prefill into application", asy
 
 test("admissions: inquiry form confirmation says prototype and stores the lead", async () => {
   const page = await newPage();
-  await go(page, "tuyen-sinh/?intent=inquire#dang-ky");
+  await go(page, "admissions/?intent=inquire#enquire");
   await page.fill("#enquiryForm [name=name]", "Phạm Thu Hà");
   await page.fill("#enquiryForm [name=phone]", "0987654321");
   await page.selectOption("#enquiryForm [name=intentReason]", "fee");
@@ -259,13 +259,13 @@ test("admissions: inquiry form confirmation says prototype and stores the lead",
 
 test("tour booking: campus, date, taken slots, details, confirm, reschedule, cancel", async () => {
   const page = await newPage();
-  await go(page, "dat-lich-tham-quan/");
+  await go(page, "book-a-visit/");
   await page.waitForSelector("#myTours .vp-empty");
   await page.click("#tourApp [data-next]");
   await page.waitForSelector("#tourApp [data-field=campus] .vp-error:not([hidden])");
-  await page.click("#tourApp [data-tour-campus=nam-sai-gon]");
-  await page.waitForSelector("#tourApp [data-tour-campus=nam-sai-gon][aria-pressed=true]");
-  assert.equal((await text(page, "[data-summary-campus]")).trim(), "Nam Sài Gòn");
+  await page.click("#tourApp [data-tour-campus=saigon-south]");
+  await page.waitForSelector("#tourApp [data-tour-campus=saigon-south][aria-pressed=true]");
+  assert.equal((await text(page, "[data-summary-campus]")).trim(), "Saigon South");
   await page.click("#tourApp [data-next]");
   await page.waitForSelector("#tourApp .vp-date");
   // a fully booked day is disabled
@@ -299,7 +299,7 @@ test("tour booking: campus, date, taken slots, details, confirm, reschedule, can
   await page.click("#tourApp [data-confirm-tour]");
   await page.waitForSelector("#tourApp [data-tour-ref]", { timeout: T });
   const ref = (await text(page, "#tourApp [data-tour-ref]")).trim();
-  assert.match(ref, /^TQ-/);
+  assert.match(ref, /^VS-/);
   assert.match(await text(page, "#tourApp .vp-success"), /prototype/);
   await page.waitForSelector(`#myTours [data-ref="${ref}"] .vp-chip.is-ok`);
   // reload persists
@@ -317,25 +317,25 @@ test("tour booking: campus, date, taken slots, details, confirm, reschedule, can
   await page.click(`#vpDialog [data-slot="${newSlot}"]`);
   await page.click("#vpDialog [data-save-reschedule]");
   await page.waitForSelector("#vpDialog", { state: "hidden", timeout: T });
-  await page.waitForSelector(`#myTours [data-ref="${ref}"] small:has-text('Đã đổi lịch 1 lần')`);
+  await page.waitForSelector(`#myTours [data-ref="${ref}"] small:has-text('Rescheduled once')`);
   assert.match(await text(page, `#myTours [data-ref="${ref}"] h3`), new RegExp(newSlot));
   // cancel
   await page.click(`#myTours [data-cancel="${ref}"]`);
   await confirmDialog(page);
   await page.waitForSelector(`#myTours [data-ref="${ref}"] .vp-chip.is-muted`);
   // not-found
-  await go(page, "dat-lich-tham-quan/?lich=TQ-26NOPE1#lich-cua-toi");
+  await go(page, "book-a-visit/?visit=VS-26NOPE1#my-visits");
   await page.waitForSelector("#myTours [data-not-found]");
   await page.context().close();
 });
 
 test("tour booking: deep link from campus detail preselects slot", async () => {
   const page = await newPage();
-  await go(page, "co-so/?chi-tiet=thao-dien");
+  await go(page, "campuses/?detail=thao-dien");
   await page.waitForSelector("#vpDialog [data-campus-detail=thao-dien] .vp-slot-links a");
   const href = await page.locator("#vpDialog .vp-slot-links a").first().getAttribute("href");
   await page.click("#vpDialog .vp-slot-links a >> nth=0");
-  await page.waitForURL(/dat-lich-tham-quan/);
+  await page.waitForURL(/book-a-visit/);
   await ready(page);
   await page.waitForSelector("#tourApp .vp-slot.is-selected");
   const slot = decodeURIComponent(href.match(/slot=([^&#]+)/)[1]);
@@ -357,7 +357,7 @@ test("find-my-path: quiz result can be saved and carried into admissions", async
   await reload(page);
   await page.waitForSelector("#fitSaved");
   await page.click("[data-vp-use-path]");
-  await page.waitForURL(/tuyen-sinh/);
+  await page.waitForURL(/admissions/);
   await ready(page);
   await page.waitForSelector("#applyApp [data-prefill-banner]");
   assert.equal(await page.inputValue("#applyApp [name=grade]"), "g3");
@@ -368,7 +368,7 @@ test("find-my-path: quiz result can be saved and carried into admissions", async
   await page.fill("#applyApp [name=parentName]", "Đỗ Văn Nam");
   await page.selectOption("#applyApp [name=relation]", "bo");
   await page.fill("#applyApp [name=phone]", "0911222333");
-  await page.fill("#applyApp [name=email]", "nam@vidu.com");
+  await page.fill("#applyApp [name=email]", "nam@example.com");
   await page.click("#applyApp [data-next]");
   await page.waitForSelector("#applyApp form[data-step='2']");
   assert.equal(await page.isChecked("#applyApp input[name=programme][value=horizon]"), true);
@@ -381,35 +381,35 @@ test("find-my-path: quiz result can be saved and carried into admissions", async
 
 test("scholarships: eligibility checker and application with withdraw", async () => {
   const page = await newPage();
-  await go(page, "hoc-bong/#kiem-tra");
+  await go(page, "scholarships/#eligibility");
   await page.waitForSelector("#eligibilityApp .vp-empty");
   await page.click("#eligibilityApp [data-eligibility] button[type=submit]");
   await page.waitForSelector("#eligibilityApp [data-field=grade] .vp-error:not([hidden])");
   await page.selectOption("#eligibilityApp [name=grade]", "4");
   await page.fill("#eligibilityApp [name=score]", "8");
   await page.click("#eligibilityApp [data-eligibility] button[type=submit]");
-  await page.waitForSelector("#eligibilityApp [data-elig=xuat-sac].is-no");
-  assert.match(await text(page, "#eligibilityApp [data-elig=kien-tao]"), /lớp 6–11/);
+  await page.waitForSelector("#eligibilityApp [data-elig=scholar].is-no");
+  assert.match(await text(page, "#eligibilityApp [data-elig=trailblazer]"), /Grades 6–11/);
   await page.selectOption("#eligibilityApp [name=grade]", "7");
   await page.fill("#eligibilityApp [name=score]", "9.1");
   await page.check("#eligibilityApp input[value=city]");
   await page.selectOption("#eligibilityApp [name=community]", "led");
   await page.click("#eligibilityApp [data-eligibility] button[type=submit]");
-  await page.waitForSelector("#eligibilityApp [data-elig=xuat-sac].is-ok");
-  await page.waitForSelector("#eligibilityApp [data-elig=kien-tao].is-ok");
-  await page.click("#eligibilityApp [data-apply-scholarship=xuat-sac]");
-  await page.waitForFunction(() => document.querySelector("#scholarshipApp [name=scholarship]")?.value === "xuat-sac");
+  await page.waitForSelector("#eligibilityApp [data-elig=scholar].is-ok");
+  await page.waitForSelector("#eligibilityApp [data-elig=trailblazer].is-ok");
+  await page.click("#eligibilityApp [data-apply-scholarship=scholar]");
+  await page.waitForFunction(() => document.querySelector("#scholarshipApp [name=scholarship]")?.value === "scholar");
   assert.equal(await page.inputValue("#scholarshipApp [name=grade]"), "7");
   await page.fill("#scholarshipApp [name=studentName]", "Hoàng Khánh Linh");
-  await page.selectOption("#scholarshipApp [name=campus]", "nam-sai-gon");
-  await page.fill("#scholarshipApp [name=essay]", "Quá ngắn");
+  await page.selectOption("#scholarshipApp [name=campus]", "saigon-south");
+  await page.fill("#scholarshipApp [name=essay]", "Too short");
   await page.fill("#scholarshipApp [name=parentName]", "Hoàng Văn Phúc");
   await page.fill("#scholarshipApp [name=phone]", "0909888777");
-  await page.fill("#scholarshipApp [name=email]", "phuc@vidu.com");
+  await page.fill("#scholarshipApp [name=email]", "phuc@example.com");
   await page.check("#scholarshipApp [name=consent]");
   await page.click("#scholarshipApp [data-submit-scholarship]");
   await page.waitForSelector("#scholarshipApp [data-field=essay] .vp-error:not([hidden])");
-  await page.fill("#scholarshipApp [name=essay]", "Linh đạt giải Nhì Toán cấp thành phố, là trưởng nhóm dự án trồng cây xanh ở trường và dạy kèm miễn phí cho các bạn lớp 5.");
+  await page.fill("#scholarshipApp [name=essay]", "Linh won second prize in a city maths contest, leads the school tree-planting project and tutors Grade 5 students for free.");
   await page.setInputFiles("#scholarshipApp input[name=evidence]", [file("giay-khen-toan.pdf")]);
   await page.waitForSelector("#scholarshipApp .vp-files li:has-text('giay-khen-toan.pdf')");
   await page.check("#scholarshipApp [name=consent]");
@@ -426,31 +426,31 @@ test("scholarships: eligibility checker and application with withdraw", async ()
 
 test("news: category filter, search, empty state, article detail, not-found", async () => {
   const page = await newPage();
-  await go(page, "tin-tuc/#tin-moi-nhat");
+  await go(page, "news/#latest");
   await page.waitForSelector("#newsApp .vp-news-card");
   assert.equal(await page.locator("#newsApp .vp-news-card").count(), 6);
   await page.click("#newsApp [data-more]");
   await page.waitForFunction(() => document.querySelectorAll("#newsApp .vp-news-card").length === 8);
-  await page.click("#newsApp [data-cat='Học thuật']");
-  await page.waitForSelector("#newsApp [data-cat='Học thuật'][aria-pressed=true]");
+  await page.click("#newsApp [data-cat='Academics']");
+  await page.waitForSelector("#newsApp [data-cat='Academics'][aria-pressed=true]");
   assert.equal(await page.locator("#newsApp .vp-news-card").count(), 3);
   await page.fill("#newsApp input[name=q]", "robot");
   await page.press("#newsApp input[name=q]", "Enter");
   await page.waitForFunction(() => document.querySelectorAll("#newsApp .vp-news-card").length === 1);
-  await page.fill("#newsApp input[name=q]", "khong co tu nay");
+  await page.fill("#newsApp input[name=q]", "nothing like this");
   await page.press("#newsApp input[name=q]", "Enter");
   await page.waitForSelector("#newsApp .vp-empty [data-clear-filters]");
   await page.click("#newsApp [data-clear-filters]");
   await page.waitForFunction(() => document.querySelectorAll("#newsApp .vp-news-card").length === 6);
   await page.click("#newsApp .vp-news-card a >> nth=0");
   await page.waitForSelector("#newsApp [data-article-view]");
-  assert.match(page.url(), /bai=/);
+  assert.match(page.url(), /article=/);
   await page.click("#newsApp [data-back-list]");
   await page.waitForSelector("#newsApp .vp-news-card");
-  await go(page, "tin-tuc/?bai=bai-khong-ton-tai");
+  await go(page, "news/?article=bai-khong-ton-tai");
   await page.waitForSelector("#newsApp [data-article-not-found]");
   // failed load is recoverable
-  await go(page, "tin-tuc/");
+  await go(page, "news/");
   await page.check("#vpToolbar [data-vp-fail]");
   await reload(page);
   await page.waitForSelector("#newsApp .vp-alert.is-error [data-vp-retry]");
@@ -461,30 +461,30 @@ test("news: category filter, search, empty state, article detail, not-found", as
 
 test("campuses: filters with empty state, campus detail, not-found", async () => {
   const page = await newPage();
-  await go(page, "co-so/");
-  await page.click("[data-filter=level][data-value=mam-non]");
-  await page.click("[data-filter=district][data-value=quan-1]");
+  await go(page, "campuses/");
+  await page.click("[data-filter=level][data-value=early-years]");
+  await page.click("[data-filter=district][data-value=district-1]");
   await page.waitForSelector("#campusGrid .finder-empty");
   await page.click("#emptyReset");
   await page.waitForSelector("#campusGrid [data-campus-card]");
   await page.click("[data-filter=district][data-value=go-vap]");
   await page.waitForFunction(() => document.querySelectorAll("#campusGrid [data-campus-card]").length === 1);
   await page.click("#campusGrid [data-vp-campus-detail]");
-  await page.waitForSelector("#vpDialog [data-campus-detail=vuon-xanh]");
-  assert.match(page.url(), /chi-tiet=vuon-xanh/);
+  await page.waitForSelector("#vpDialog [data-campus-detail=garden]");
+  assert.match(page.url(), /detail=garden/);
   await page.keyboard.press("Escape");
   await page.waitForSelector("#vpDialog", { state: "hidden" });
-  assert.doesNotMatch(page.url(), /chi-tiet/);
-  await go(page, "co-so/?chi-tiet=khong-co");
+  assert.doesNotMatch(page.url(), /detail/);
+  await go(page, "campuses/?detail=khong-co");
   await page.waitForSelector("#vpDialog [data-campus-not-found]");
-  await page.click("#vpDialog [data-vp-campus-detail=nam-sai-gon]");
-  await page.waitForSelector("#vpDialog [data-campus-detail=nam-sai-gon]");
+  await page.click("#vpDialog [data-vp-campus-detail=saigon-south]");
+  await page.waitForSelector("#vpDialog [data-campus-detail=saigon-south]");
   await page.context().close();
 });
 
 test("careers: list, filter, search, detail, apply with CV name, withdraw, not-found", async () => {
   const page = await newPage();
-  await go(page, "tuyen-dung/#vi-tri");
+  await go(page, "careers/#positions");
   await page.waitForSelector("#jobsApp .job-row");
   assert.equal(await page.locator("#jobsApp .job-row").count(), 7);
   await page.click("#jobsApp [data-dept=support]");
@@ -494,11 +494,11 @@ test("careers: list, filter, search, detail, apply with CV name, withdraw, not-f
   await page.press("#jobsApp input[name=q]", "Enter");
   await page.waitForFunction(() => document.querySelectorAll("#jobsApp .job-row").length === 1);
   await page.click("#jobsApp [data-job]");
-  await page.waitForSelector("#jobsApp [data-job-view=gv-toan-thcs]");
+  await page.waitForSelector("#jobsApp [data-job-view=maths-teacher]");
   await page.click("#jobsApp [data-submit-job]");
   await page.waitForSelector("#jobsApp [data-field=fullName] .vp-error:not([hidden])");
   await page.fill("#jobsApp [name=fullName]", "Lý Quốc Bảo");
-  await page.fill("#jobsApp [name=email]", "bao@vidu.com");
+  await page.fill("#jobsApp [name=email]", "bao@example.com");
   await page.fill("#jobsApp [name=phone]", "0938111222");
   await page.selectOption("#jobsApp [name=experience]", "3-5");
   await page.setInputFiles("#cvFile", [{ name: "cv.txt", mimeType: "text/plain", buffer: Buffer.from("x") }]);
@@ -518,7 +518,7 @@ test("careers: list, filter, search, detail, apply with CV name, withdraw, not-f
   await confirmDialog(page);
   await page.waitForSelector(`#myJobApps [data-ref="${ref}"] .vp-chip.is-muted`);
   await page.waitForSelector("#jobsApp [data-job-apply]");
-  await go(page, "tuyen-dung/?vi-tri=khong-co#vi-tri");
+  await go(page, "careers/?role=khong-co#positions");
   await page.waitForSelector("#jobsApp [data-job-not-found]");
   await page.click("#jobsApp [data-back-jobs]");
   await page.waitForSelector("#jobsApp .job-row");
@@ -527,21 +527,21 @@ test("careers: list, filter, search, detail, apply with CV name, withdraw, not-f
 
 test("alumni: register, update, persist", async () => {
   const page = await newPage();
-  await go(page, "cuu-hoc-sinh/#ket-noi");
+  await go(page, "alumni/#join");
   await page.click("#alumniApp [data-submit-alumni]");
   await page.waitForSelector("#alumniApp [data-field=fullName] .vp-error:not([hidden])");
   await page.fill("#alumniApp [name=fullName]", "Mai Xuân Khôi");
   await page.selectOption("#alumniApp [name=year]", "2019");
   await page.selectOption("#alumniApp [name=campus]", "ba-son");
-  await page.fill("#alumniApp [name=email]", "khoi@vidu.com");
+  await page.fill("#alumniApp [name=email]", "khoi@example.com");
   await page.selectOption("#alumniApp [name=role]", "study");
   await page.fill("#alumniApp [name=organisation]", "Georgia Institute of Technology");
-  await page.selectOption("#alumniApp [name=country]", "Hoa Kỳ");
+  await page.selectOption("#alumniApp [name=country]", "United States");
   await page.check("#alumniApp input[value=mentoring]");
   await page.check("#alumniApp [name=consent]");
   await page.click("#alumniApp [data-submit-alumni]");
   await page.waitForSelector("#alumniApp [data-alumni-profile]", { timeout: T });
-  assert.match(await text(page, "#alumniApp"), /CHS-/);
+  assert.match(await text(page, "#alumniApp"), /AL-/);
   assert.match(await text(page, "#alumniApp"), /prototype/);
   await page.click("#alumniApp [data-edit-alumni]");
   await page.waitForSelector("#alumniApp [data-alumni-form]");
@@ -551,22 +551,22 @@ test("alumni: register, update, persist", async () => {
   await page.click("#alumniApp [data-submit-alumni]");
   await page.waitForSelector("#alumniApp [data-alumni-profile]:has-text('Google')", { timeout: T });
   await reload(page);
-  await page.waitForSelector("#alumniApp [data-alumni-profile]:has-text('Đang làm việc tại Google')");
+  await page.waitForSelector("#alumniApp [data-alumni-profile]:has-text('Working at Google')");
   await page.context().close();
 });
 
 test("contact: router sets topic, validation, confirmation", async () => {
   const page = await newPage();
-  await go(page, "lien-he/#gui-tin-nhan");
+  await go(page, "contact/#message");
   await page.click("#contactApp [data-submit-contact]");
   await page.waitForSelector("#contactApp [data-field=topic] .vp-error:not([hidden])");
   await page.click("[data-contact-reason=visit]");
   await page.waitForFunction(() => document.querySelector("#contactApp [name=topic]").value === "visit");
   await page.fill("#contactApp [name=name]", "Trương Mỹ Linh");
-  await page.fill("#contactApp [name=message]", "Gia đình muốn hỏi về xe đưa rước tuyến Quận 2.");
+  await page.fill("#contactApp [name=message]", "Does the school bus stop in the former District 2?");
   await page.click("#contactApp [data-submit-contact]");
   await page.waitForSelector("#contactApp [data-field=phone] .vp-error:not([hidden])");
-  await page.fill("#contactApp [name=email]", "linh@vidu.com");
+  await page.fill("#contactApp [name=email]", "linh@example.com");
   await page.check("#contactApp [name=consent]");
   await page.click("#contactApp [data-submit-contact]");
   await page.waitForSelector("#contactApp [data-contact-ref]", { timeout: T });
@@ -578,17 +578,17 @@ test("contact: router sets topic, validation, confirmation", async () => {
 
 test("reset: demo data returns to the seed", async () => {
   const page = await newPage();
-  await go(page, "lien-he/");
-  await page.evaluate(() => { const d = JSON.parse(sessionStorage.getItem("aldermere-prototype-v1")); d.tours.push({ ref: "TQ-26RESET", status: "confirmed", campus: "thao-dien", date: "2030-01-01", slot: "08:30", people: "2", history: [] }); d.savedPath = { grade: "3" }; sessionStorage.setItem("aldermere-prototype-v1", JSON.stringify(d)); });
-  await go(page, "dat-lich-tham-quan/#lich-cua-toi");
-  await page.waitForSelector('#myTours [data-ref="TQ-26RESET"]');
+  await go(page, "contact/");
+  await page.evaluate(() => { const d = JSON.parse(sessionStorage.getItem("aldermere-prototype-v1")); d.tours.push({ ref: "VS-26RESET", status: "confirmed", campus: "thao-dien", date: "2030-01-01", slot: "08:30", people: "2", history: [] }); d.savedPath = { grade: "3" }; sessionStorage.setItem("aldermere-prototype-v1", JSON.stringify(d)); });
+  await go(page, "book-a-visit/#my-visits");
+  await page.waitForSelector('#myTours [data-ref="VS-26RESET"]');
   assert.equal((await text(page, "#vpToolbar [data-vp-count=tours]")).trim(), "1");
   await page.click("#vpToolbar [data-vp-reset]");
   await page.waitForSelector("#vpDialog [data-vp-confirm]");
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.click("#vpDialog [data-vp-confirm]")]);
   await ready(page);
   await page.waitForSelector("#myTours .vp-empty");
-  await toastSays(page, /Đã đặt lại dữ liệu demo/);
+  await toastSays(page, /Demo data has been reset/);
   const data = await page.evaluate(() => JSON.parse(sessionStorage.getItem("aldermere-prototype-v1")));
   assert.equal(data.tours.length, 0);
   assert.equal(data.savedPath, null);

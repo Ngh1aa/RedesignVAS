@@ -17,27 +17,27 @@
   let completionTracked = false;
 
   const gradeOptions = [
-    ["mam-non", "Mầm non", "2–5 tuổi"],
-    ["3", "Lớp 1–5", "Ví dụ: Lớp 3"],
-    ["7", "Lớp 6–8", "Ví dụ: Lớp 7"],
-    ["10", "Lớp 9–12", "Ví dụ: Lớp 10"],
+    ["early-years", "Early Years", "Ages 2–5"],
+    ["3", "Grades 1–5", "For example: Grade 3"],
+    ["7", "Grades 6–8", "For example: Grade 7"],
+    ["10", "Grades 9–12", "For example: Grade 10"],
   ];
   const directionOptions = [
-    ["vn", "Giữ trọn chương trình Việt Nam, tăng cường tiếng Anh"],
-    ["balanced", "Học song song chương trình Việt Nam và quốc tế"],
-    ["international", "Học chủ yếu bằng tiếng Anh, hướng tới đại học quốc tế"],
-    ["unsure", "Tôi chưa chắc, cần nhà trường tư vấn"],
+    ["vn", "The full Vietnamese curriculum, with stronger English"],
+    ["balanced", "Vietnamese and international curricula side by side"],
+    ["international", "Mostly in English, aiming for universities abroad"],
+    ["unsure", "I am not sure and would like advice"],
   ];
 
   const track = (name, detail = {}) => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: name, ...detail });
   };
-  const levelFromGrade = (grade) => grade === "mam-non" ? "mam-non" : grade === "3" ? "tieu-hoc" : grade === "7" ? "thcs" : "thpt";
-  const gradeLabel = (grade) => gradeOptions.find((item) => item[0] === grade)?.[1] || "Chưa chọn";
+  const levelFromGrade = (grade) => grade === "early-years" ? "early-years" : grade === "3" ? "primary" : grade === "7" ? "lower" : "upper";
+  const gradeLabel = (grade) => gradeOptions.find((item) => item[0] === grade)?.[1] || "Not chosen";
   const directionToProgram = (direction, grade) => {
     if (direction === "vn") return "heritage";
-    if (direction === "international" && grade !== "mam-non") return "global";
+    if (direction === "international" && grade !== "early-years") return "global";
     return "horizon";
   };
   const programme = () => DATA.programmeById(state.program || directionToProgram(state.direction, state.grade));
@@ -50,9 +50,9 @@
   };
 
   function renderQuestion(title, kicker, options, currentValue, step) {
-    progressLabel.textContent = `Bước ${step} / 3`;
+    progressLabel.textContent = `Step ${step} / 3`;
     progressBar.style.width = `${step === 1 ? 33 : 66}%`;
-    fitContent.innerHTML = `<p class="fit-kicker">${esc(kicker)}</p><h3>${esc(title)}</h3><div class="fit-options">${options.map(([value, label, note]) => `<button class="fit-option" type="button" data-value="${esc(value)}"><span><strong>${esc(label)}</strong>${note ? `<small>${esc(note)}</small>` : ""}</span><span aria-hidden="true">→</span></button>`).join("")}</div>${step > 1 ? `<button class="fit-back" type="button" id="fitBack">← Quay lại bước trước</button>` : ""}`;
+    fitContent.innerHTML = `<p class="fit-kicker">${esc(kicker)}</p><h3>${esc(title)}</h3><div class="fit-options">${options.map(([value, label, note]) => `<button class="fit-option" type="button" data-value="${esc(value)}"><span><strong>${esc(label)}</strong>${note ? `<small>${esc(note)}</small>` : ""}</span><span aria-hidden="true">→</span></button>`).join("")}</div>${step > 1 ? `<button class="fit-back" type="button" id="fitBack">← Previous question</button>` : ""}`;
     fitContent.querySelectorAll(".fit-option").forEach((button) => button.addEventListener("click", () => {
       if (step === 1) { state.grade = button.dataset.value; state.direction = ""; state.program = ""; state.campus = ""; state.step = 1; track("find_my_path_grade_select", { grade: state.grade }); }
       else { state.direction = button.dataset.value; state.program = directionToProgram(state.direction, state.grade); state.campus = ""; state.step = 2; track("find_my_path_direction_select", { direction: state.direction, program: state.program }); }
@@ -65,32 +65,32 @@
 
   function campusTemplate(campus) {
     const selected = campus.id === state.campus;
-    return `<article class="fit-campus ${selected ? "is-selected" : ""}"><div><strong>${esc(campus.name)}</strong><p>${esc(campus.district)}, ${esc(campus.address)}</p><small>✓ ${esc(gradeLabel(state.grade))}, ✓ ${esc(programme().code)}</small></div><button class="text-link" type="button" data-campus-select="${esc(campus.id)}">${selected ? "Đã chọn" : "Chọn cơ sở →"}</button></article>`;
+    return `<article class="fit-campus ${selected ? "is-selected" : ""}"><div><strong>${esc(campus.name)}</strong><p>${esc(campus.district)}, ${esc(campus.address)}</p><small>✓ ${esc(gradeLabel(state.grade))}, ✓ ${esc(programme().code)}</small></div><button class="text-link" type="button" data-campus-select="${esc(campus.id)}">${selected ? "Chosen" : "Choose"}</button></article>`;
   }
 
   function feeTemplate() {
     const P = window.SchoolProto;
-    const band = { "mam-non": "mam-non", 3: "1-5", 7: "6-8", 10: "9-12" }[state.grade];
+    const band = { "early-years": "early-years", 3: "1-5", 7: "6-8", 10: "9-12" }[state.grade];
     const est = P.tuitionEstimate({ band, programme: state.program, campus: state.campus });
-    return `<div class="fit-fee"><span>Học phí tham khảo, ${esc(P.SEED.tuition.schoolYear)}</span><strong>${est.valid ? `${esc(P.money(est.annual))} / năm` : "Chưa có mức phí"}</strong><p>${esc(est.valid ? "Chưa gồm bữa ăn, xe đưa rước và phí ghi danh." : est.reason)}</p></div>`;
+    return `<div class="fit-fee"><span>Sample tuition, ${esc(P.SEED.tuition.schoolYear)}</span><strong>${est.valid ? `${esc(P.money(est.annual))} a year` : "No estimate"}</strong><p>${esc(est.valid ? "Meals, bus and registration fee not included." : est.reason)}</p></div>`;
   }
 
   function renderResult() {
     const path = programme();
     const available = matchingCampuses();
-    progressLabel.textContent = "Hoàn thành";
+    progressLabel.textContent = "Done";
     progressBar.style.width = "100%";
     recommendation.hidden = false;
-    fitContent.innerHTML = `<p class="fit-kicker">Bước 3 / 3, gợi ý cho gia đình</p><h3>${esc(path.code)} là điểm bắt đầu phù hợp.</h3><p class="fit-result-lead">${esc(path.summary)}</p><div class="fit-context"><div class="fit-context-item"><span>Cấp học</span><strong>${esc(gradeLabel(state.grade))}</strong></div><div class="fit-context-item"><span>Định hướng</span><strong>${esc(state.direction === "unsure" ? "Cần Aldermere tư vấn thêm" : path.code)}</strong></div><div class="fit-context-item"><span>Tiếp theo</span><strong>Chọn cơ sở phù hợp</strong></div></div><div class="fit-save" data-vp-path-actions><button type="button" class="btn btn-primary" data-vp-save-path>Lưu kết quả</button><a class="btn btn-outline" data-vp-use-path href="../tuyen-sinh/?from=path#ung-tuyen">Dùng cho hồ sơ dự tuyển</a></div><button class="fit-restart" type="button" id="fitRestart">Làm lại từ đầu</button>`;
-    fitResult.innerHTML = `<article class="fit-result-card"><span class="fit-code">${esc(path.code)}</span><h3>${esc(path.name)}</h3><p>${esc(path.fit)}</p><div class="fit-actions"><a class="btn btn-primary" href="../chuong-trinh/?program=${encodeURIComponent(path.id)}#chi-tiet-lo-trinh">Khám phá ${esc(path.code)} <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="../chuong-trinh/#so-sanh">So sánh lộ trình</a></div></article><article class="fit-result-card"><span class="eyebrow">Cơ sở phù hợp</span><h3>Chọn nơi con sẽ lớn lên.</h3><p>Chỉ hiện những cơ sở có cấp học và lộ trình tương ứng.</p><div class="fit-campus-list">${available.length ? available.map(campusTemplate).join("") : `<p>Chưa có cơ sở phù hợp với tổ hợp này. Hãy để đội ngũ Aldermere tư vấn thêm.</p>`}</div>${state.campus ? feeTemplate() : "<p class=\"fit-selection-note\">Chọn một cơ sở để xem hành động và thông tin học phí.</p>"}<div class="fit-next">${state.campus ? `<h4>Bước tiếp theo cho gia đình</h4><div class="fit-actions"><a class="btn btn-primary" href="../dat-lich-tham-quan/?campus=${encodeURIComponent(state.campus)}">Tham quan ${esc(selectedCampus()?.name || "cơ sở")} <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="../tuyen-sinh/?intent=inquire&grade=${encodeURIComponent(state.grade)}&program=${encodeURIComponent(path.id)}&campus=${encodeURIComponent(state.campus)}#dang-ky">Nhận tư vấn</a><a class="btn btn-outline" href="../tuyen-sinh/#hoc-phi">Xem học phí</a></div>` : ""}</div></article>`;
+    fitContent.innerHTML = `<p class="fit-kicker">Step 3 / 3, our suggestion</p><h3>${esc(path.code)} is a good place to start.</h3><p class="fit-result-lead">${esc(path.summary)}</p><div class="fit-context"><div class="fit-context-item"><span>Grades</span><strong>${esc(gradeLabel(state.grade))}</strong></div><div class="fit-context-item"><span>Direction</span><strong>${esc(state.direction === "unsure" ? "To discuss with Admissions" : path.code)}</strong></div><div class="fit-context-item"><span>Next</span><strong>Choose a campus</strong></div></div><div class="fit-save" data-vp-path-actions><button type="button" class="btn btn-primary" data-vp-save-path>Save result</button><a class="btn btn-outline" data-vp-use-path href="../admissions/?from=path#apply">Use in an application</a></div><button class="fit-restart" type="button" id="fitRestart">Start again</button>`;
+    fitResult.innerHTML = `<article class="fit-result-card"><span class="fit-code">${esc(path.code)}</span><h3>${esc(path.name)}</h3><p>${esc(path.fit)}</p><div class="fit-actions"><a class="btn btn-primary" href="../programmes/#${encodeURIComponent(path.id)}">Explore ${esc(path.code)} <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="../programmes/#compare">Compare pathways</a></div></article><article class="fit-result-card"><span class="eyebrow">Matching campuses</span><h3>Choose where your child will learn.</h3><p>Only campuses that teach this grade and pathway are shown.</p><div class="fit-campus-list">${available.length ? available.map(campusTemplate).join("") : `<p>No campus offers this combination. Admissions can suggest alternatives.</p>`}</div>${state.campus ? feeTemplate() : "<p class=\"fit-selection-note\">Choose a campus to see sample tuition and next steps.</p>"}<div class="fit-next">${state.campus ? `<h4>Next steps</h4><div class="fit-actions"><a class="btn btn-primary" href="../book-a-visit/?campus=${encodeURIComponent(state.campus)}">Visit ${esc(selectedCampus()?.name || "a campus")} <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="../admissions/?intent=inquire&grade=${encodeURIComponent(state.grade)}&program=${encodeURIComponent(path.id)}&campus=${encodeURIComponent(state.campus)}#enquire">Ask Admissions</a><a class="btn btn-outline" href="../admissions/#fees">See fees</a></div>` : ""}</div></article>`;
     fitResult.querySelectorAll("[data-campus-select]").forEach((button) => button.addEventListener("click", () => { state.campus = button.dataset.campusSelect; syncUrl(); renderResult(); track("find_my_path_campus_select", { campus: state.campus, program: path.id }); }));
     document.getElementById("fitRestart").addEventListener("click", () => { state.step = 0; state.grade = ""; state.direction = ""; state.program = ""; state.campus = ""; syncUrl(); recommendation.hidden = true; render(); document.getElementById("find-path").scrollIntoView({ behavior: "smooth" }); });
     if (!completionTracked) { completionTracked = true; track("find_my_path_complete", { grade: state.grade, program: path.id, campus: state.campus || null }); }
   }
 
   function render() {
-    if (state.step === 0) return renderQuestion("Con đang học cấp/lớp nào?", "Điểm xuất phát", gradeOptions, state.grade, 1);
-    if (state.step === 1) return renderQuestion("Gia đình đang ưu tiên điều gì?", "Định hướng", directionOptions, state.direction, 2);
+    if (state.step === 0) return renderQuestion("Which grade is your child in?", "Where you are now", gradeOptions, state.grade, 1);
+    if (state.step === 1) return renderQuestion("What matters most to your family?", "Direction", directionOptions, state.direction, 2);
     renderResult();
   }
 
