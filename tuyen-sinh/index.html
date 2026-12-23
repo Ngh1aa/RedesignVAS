@@ -1,213 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tuyển sinh — Trường Quốc tế Việt Úc (VAS)</title>
-  <meta name="description" content="Từ đăng ký dự tuyển đến ngày nhập học, VAS đồng hành cùng phụ huynh qua từng bước rõ ràng, ấm áp và không áp lực." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="../assets/base.css?v=footer-deep-20260821" />
-  <link rel="stylesheet" href="styles.css?v=admissions-v2-20260823b" />
-<link rel="stylesheet" href="../assets/motion-system.css?v=20260825" />
-<link rel="stylesheet" href="../assets/vas-prototype.css?v=20261113" />
-<script defer src="../assets/motion-system.js?v=20260825"></script>
-<link rel="stylesheet" href="../assets/contrast-aa-20261113.css?v=20261113b" /></head>
-<body id="top" data-depth="1" data-page="Tuyển sinh">
-  <div id="site-header"></div>
-
-  <main>
-    <section class="page-hero admissions-hero">
-      <img src="https://images.unsplash.com/photo-1523240794102-9ebd0b167f70?w=1900&h=1100&fit=crop&auto=format&q=80" alt="Phụ huynh và học sinh tại VAS" />
-      <div class="ph-overlay"></div>
-      <div class="wrap animate-rise">
-        <nav class="breadcrumb"><a href="../index.html">Trang chủ</a><span>/</span><span>Tuyển sinh</span></nav>
-        <span class="eyebrow light" style="margin-top:20px">Tuyển sinh</span>
-        <h1>Bước tiếp theo <span class="italic">bắt đầu từ đây.</span></h1>
-        <p class="lead">Rõ ràng, ấm áp và không áp lực.</p>
-        <p class="hero-copy">Từ đăng ký dự tuyển đến ngày nhập học, VAS đồng hành cùng phụ huynh qua từng bước — tư vấn, đánh giá năng lực và lựa chọn lộ trình phù hợp cho mỗi học sinh.</p>
-        <div class="hero-cta">
-          <a href="?intent=inquire#dang-ky" class="btn btn-light">Nhận tư vấn <span aria-hidden="true">→</span></a>
-          <a href="#ung-tuyen" class="btn btn-outline-light">Nộp hồ sơ trực tuyến</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADMISSIONS HUB -->
-    <section class="section bg-paper admissions-intro">
-      <div class="wrap admissions-intro-grid">
-        <div class="section-head reveal">
-          <span class="eyebrow">Tìm hiểu trước khi quyết định</span>
-          <h2>Bắt đầu bằng điều gia đình cần biết.</h2>
-          <p>VAS chia hành trình tuyển sinh thành những bước dễ hiểu để phụ huynh luôn biết mình đang ở đâu và có thể làm gì tiếp theo.</p>
-        </div>
-        <div class="admissions-hub reveal" id="admissionsHub"></div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section bg-paper-deep" id="quy-trinh">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Quy trình tuyển sinh</span>
-          <h2>Ba bước rõ ràng từ đăng ký đến nhập học.</h2>
-        </div>
-        <div class="steps reveal" style="margin-top:56px" id="stepsGrid"></div>
-        <div class="process-note reveal">
-          <span class="note-mark" aria-hidden="true">+</span>
-          <p>VAS hiện công khai hotline tuyển sinh chung <a href="tel:0911267755">0911 26 77 55</a> và số điện thoại riêng cho từng cơ sở. Đội ngũ tư vấn sẽ giúp gia đình xác định cấp học, chương trình và cơ sở phù hợp.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADMISSIONS JOURNEY -->
-    <section class="section bg-paper" id="hanh-trinh">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Admissions journey</span>
-          <h2>Một hành trình, từng bước có người đồng hành.</h2>
-        </div>
-        <div class="journey reveal" id="journeyGrid"></div>
-      </div>
-    </section>
-
-    <!-- TUITION PREVIEW -->
-    <section class="section bg-red tuition-preview" id="hoc-phi">
-      <div class="wrap tuition-preview-grid">
-        <div class="reveal">
-          <span class="eyebrow light">Học phí</span>
-          <h2 class="display">Thông tin rõ ràng cho mỗi lựa chọn.</h2>
-        </div>
-        <div class="reveal tuition-preview-copy">
-          <p>Tra cứu theo cấp lớp, lộ trình và cơ sở để hiểu cấu trúc lựa chọn trước khi nhận biểu phí chính thức.</p>
-          <p class="muted-light">Học phí thay đổi theo năm học và chính sách hiện hành. Bản xem nhanh dưới đây luôn ghi rõ năm học.</p>
-          <div class="fee-calculator" id="tuitionEstimator">
-            <div class="fee-fields">
-              <label>Cấp / lớp<select id="tcBand" name="band"><option value="mam-non">Mầm non</option><option value="1-5" selected>Lớp 1–5</option><option value="6-8">Lớp 6–8</option><option value="9-12">Lớp 9–12</option></select></label>
-              <label>Lộ trình<select id="tcProgramme" name="programme"><option value="cep">CEP</option><option value="cap" selected>CAP</option><option value="capi">CAPI</option></select></label>
-              <label>Cơ sở<select id="tcCampus" name="campus"><option value="sala">Sala</option><option value="riverside">Riverside</option><option value="garden-hills">Garden Hills</option><option value="sunrise">Sunrise</option><option value="hoang-van-thu">Hoàng Văn Thụ</option><option value="ba-thang-hai">Ba Tháng Hai</option></select></label>
-              <label>Thanh toán<select id="tcPlan" name="plan"><option value="one">1 lần / năm</option><option value="two" selected>2 lần / năm</option><option value="four">4 lần / năm</option></select></label>
-              <label>Anh chị em đang học tại VAS<select id="tcSibling" name="sibling"><option value="none">Không có</option><option value="one">1 anh/chị/em (giảm 5%)</option><option value="two">Từ 2 anh/chị/em (giảm 10%)</option></select></label>
-              <fieldset class="tc-extras"><legend>Dịch vụ thêm</legend><label><input type="checkbox" name="extras" value="meal" /> Bữa ăn bán trú</label><label><input type="checkbox" name="extras" value="bus" /> Xe đưa rước</label></fieldset>
-            </div>
-            <div class="fee-result" id="tcResult" aria-live="polite"><span>Học phí dự kiến năm học 2026–2027</span><strong>Đang tính…</strong></div>
-            <div class="fee-actions"><a class="btn btn-light" id="tcApply" href="#ung-tuyen">Dùng cho hồ sơ dự tuyển</a><a class="btn btn-outline-light" id="tcVisit" href="../dat-lich-tham-quan/">Đặt lịch tham quan</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REQUIREMENTS -->
-    <section class="section bg-paper" id="dieu-kien">
-      <div class="wrap">
-        <div class="split">
-          <div class="reveal">
-            <span class="eyebrow">Điều kiện nhập học</span>
-            <h2 class="display" style="margin-top:20px;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05">Mỗi học sinh có một điểm xuất phát khác nhau.</h2>
-            <p class="section-intro">VAS đánh giá năng lực đầu vào theo cấp học để xác định mức độ phù hợp với chương trình và hỗ trợ phụ huynh lựa chọn lộ trình học tập phù hợp.</p>
-            <ul class="req-list" id="reqList" style="margin-top:24px"></ul>
-          </div>
-          <div class="media tall reveal">
-            <img src="https://mgs-storage.sgp1.digitaloceanspaces.com/vas/media/phu-huynh-ke-gi-ve-hanh-trinh-hoc-tap-cua-con-tai-vas.jpg" alt="Học sinh VAS trong hành trình học tập" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONLINE APPLICATION -->
-    <section class="section bg-paper-deep" id="ung-tuyen">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Hồ sơ dự tuyển trực tuyến</span>
-          <h2>Nộp hồ sơ trong năm bước.</h2>
-          <p>Thông tin học sinh, phụ huynh, cơ sở và giấy tờ. Bạn có thể lưu nháp ở bất kỳ bước nào và quay lại hoàn thiện sau.</p>
-        </div>
-        <div class="vp-app" id="applyApp" data-vp-app="apply"><noscript>Vui lòng bật JavaScript để nộp hồ sơ trực tuyến, hoặc gọi 0911 267 755.</noscript></div>
-      </div>
-    </section>
-
-    <!-- MY APPLICATIONS -->
-    <section class="section bg-paper" id="ho-so-cua-toi">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Hồ sơ của tôi</span>
-          <h2>Theo dõi hồ sơ đã lưu và đã nộp.</h2>
-          <p>Xem lại chi tiết, tiếp tục bản nháp hoặc rút hồ sơ khi gia đình thay đổi kế hoạch.</p>
-        </div>
-        <div class="vp-list" id="myApplications" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section bg-paper-deep" id="faq">
-      <div class="wrap">
-        <div class="section-head reveal" style="margin:0 auto;text-align:center">
-          <span class="eyebrow">Câu hỏi thường gặp</span>
-          <h2>Những điều phụ huynh cần biết trước khi lựa chọn VAS.</h2>
-        </div>
-        <div class="faq reveal" style="margin-top:48px" id="faqList"></div>
-      </div>
-    </section>
-
-    <!-- CONTACT / FORM -->
-    <section class="section bg-red" id="dang-ky">
-      <div class="wrap">
-        <div class="contact-grid">
-          <div class="reveal">
-            <span class="eyebrow light">Đăng ký tư vấn</span>
-            <h2 class="display" style="margin-top:20px;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05">Nhận tư vấn phù hợp cho hành trình của con.</h2>
-            <p style="margin-top:20px;max-width:30rem;color:rgba(255,255,255,.85)">Chia sẻ nhu cầu của gia đình, độ tuổi và định hướng của con. Đội ngũ VAS sẽ tư vấn chương trình, lộ trình và cơ sở phù hợp trước khi gia đình đưa ra quyết định.</p>
-            <div role="group" class="journey-mini" aria-label="Các bước đăng ký tư vấn">
-              <span>Chia sẻ nhu cầu</span><i aria-hidden="true">→</i><span>Nhận tư vấn</span><i aria-hidden="true">→</i><span>Chọn bước tiếp theo</span>
-            </div>
-            <div class="contact-info">
-              <p><b>Hotline</b><br><a href="tel:0911267755">0911 267 755</a></p>
-              <p><b>Email</b><br><a href="mailto:admissions@vas.edu.vn">admissions@vas.edu.vn</a></p>
-              <p><b>Trụ sở</b><br>594 Ba Tháng Hai, P.14, Q.10, TP.HCM</p>
-            </div>
-          </div>
-                      <div class="intent-switch reveal" role="tablist" aria-label="Chọn nhu cầu của gia đình"><button type="button" role="tab" aria-selected="true" data-intent="inquire">Nhận tư vấn</button><button type="button" role="tab" aria-selected="false" data-intent="visit">Tham quan VAS</button><button type="button" role="tab" aria-selected="false" data-intent="apply">Đăng ký dự tuyển</button></div>
-            <p class="intent-description reveal" id="intentDescription">Dành cho gia đình đang tìm hiểu chương trình, cấp học hoặc cơ sở phù hợp.</p>
-            <form class="enquiry reveal" id="enquiryForm" data-form-version="admissions-v2" novalidate>
-
-            <div class="form-progress"><span>01</span><span>Chia sẻ nhu cầu</span><span>→</span><span>02</span><span>Nhận tư vấn</span><span>→</span><span>03</span><span>Chọn bước tiếp theo</span></div>
-            <label>Họ và tên phụ huynh<input type="text" name="name" required placeholder="Nguyễn Văn A" /></label>
-            <div class="form-two">
-              <label>Số điện thoại<input type="tel" name="phone" required inputmode="tel" placeholder="09xx xxx xxx" /></label>
-              <label>Email<input type="email" name="email" placeholder="email@vidu.com" /></label>
-            </div>
-              <div class="form-two">
-                <label>Cơ sở quan tâm
-                  <select name="campus"><option value="">Chọn cơ sở</option><option value="sala">Sala</option><option value="riverside">Riverside</option><option value="sunrise">Sunrise</option><option value="garden-hills">Garden Hills</option><option value="ba-thang-hai">Ba Tháng Hai</option><option value="hoang-van-thu">Hoàng Văn Thụ</option></select>
-                </label>
-              </div>
-              <div class="visit-fields" id="visitFields" hidden><div class="form-two"><label>Hình thức<select name="visitType"><option value="in-person">Tham quan trực tiếp</option><option value="online">Tư vấn / tham quan online</option></select></label><label>Ngày mong muốn<input type="date" name="date" /></label><label>Khung giờ mong muốn<input type="time" name="time" /></label></div></div>
-            <div class="form-two">
-              <label>Độ tuổi / lớp của con<input type="text" name="student" placeholder="Ví dụ: Lớp 3" /></label>
-              <label>Lộ trình quan tâm
-                <select name="program"><option value="">Chọn lộ trình</option><option value="cep">CEP — Tiếng Anh Cambridge</option><option value="cap">CAP — Cambridge học thuật</option><option value="capi">CAPI — Tích hợp quốc tế toàn phần Cambridge</option></select>
-              </label>
-            </div>
-              <label>Nhu cầu của gia đình<select name="intentReason" required><option value="">Chọn nhu cầu</option><option value="programme">Tôi muốn được tư vấn chương trình</option><option value="campus">Tôi muốn tìm cơ sở phù hợp</option><option value="fee">Tôi muốn biết học phí</option><option value="visit">Tôi muốn tham quan cơ sở</option><option value="apply">Tôi muốn đăng ký dự tuyển</option><option value="other">Khác</option></select></label>
-              <label>Lời nhắn (tuỳ chọn)<textarea name="note" rows="3" placeholder="Điều gia đình muốn được tư vấn…"></textarea></label>
-              <label class="consent"><input type="checkbox" name="consent" required /> <span>Tôi đồng ý để VAS liên hệ về nhu cầu trên và đã đọc <a href="../lien-he/#chinh-sach-bao-mat">chính sách bảo mật</a>.</span></label>
-              <p class="field-error" id="formError" role="alert" hidden></p>
-              <button type="submit" class="btn btn-light" style="justify-content:center;width:100%">Gửi nhu cầu <span aria-hidden="true">→</span></button>
-              <p class="form-msg" id="formMsg" hidden></p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div id="site-footer"></div>
-  <div id="site-sticky"></div>
-
-  <script src="../assets/shared.js?v=ux-upgrade-20260823"></script>
-  <script src="../assets/vas-decision-data.js?v=ux-upgrade-20260823"></script>
-  <script src="script.js?v=full-prototype-20261113"></script>
-  <script defer src="../assets/vas-prototype-data.js?v=20261113"></script>
-  <script defer src="../assets/vas-prototype.js?v=20261113"></script>
-  <script defer src="../assets/vas-prototype-flows.js?v=20261113"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuyển sinh | Trường Quốc tế Aldermere</title>
+<meta name="description" content="Quy trình, học phí, hồ sơ dự tuyển trực tuyến và tư vấn tuyển sinh của Aldermere.">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="canonical" href="https://redesign-vas.vercel.app/tuyen-sinh/">
+<meta property="og:title" content="Tuyển sinh | Trường Quốc tế Aldermere">
+<meta property="og:description" content="Quy trình, học phí, hồ sơ dự tuyển trực tuyến và tư vấn tuyển sinh của Aldermere.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="../assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/serif-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<link rel="stylesheet" href="../assets/css/flows.css?v=2">
+</head>
+<body data-base="../">
+<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+<header class="header"><div class="wrap header-inner">
+<nav aria-label="Chính"><ul class="nav-list"><li><a href="../ve-truong/">Về trường</a></li><li><a href="../chuong-trinh/">Chương trình</a></li><li><a href="../co-so/">Cơ sở</a></li><li><a href="../doi-song/">Đời sống</a></li></ul></nav>
+<a class="brand" href="../" aria-label="Trường Quốc tế Aldermere, trang chủ"><svg viewBox="0 0 46 54" fill="none" stroke="#CDA85B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 2h42v27c0 12.5-9.5 19.4-21 23.4C11.5 48.400 2 41.500 2 29z" stroke-width="1.5"/><path d="M5 5h36v24c0 10.600-8 16.700-18 20.300C13 45.700 5 39.600 5 29z" stroke-width=".6"/><path d="M16.5 28a6.500 6.500 0 0 1 13 0z" fill="#CDA85B" stroke="none"/><path d="M13.49 24.91L8.26 23.21M15.57 21.31L11.48 17.63M18.93 18.86L16.7 13.84M23 18L23 12.5M27.07 18.86L29.3 13.84M30.43 21.31L34.52 17.63M32.51 24.91L37.74 23.21M9 28H37M10.5 33q3.13 -2.2 6.25 0t6.25 0t6.25 0t6.25 0M13.5 37.6q2.38 -2.2 4.75 0t4.75 0t4.75 0t4.75 0M17.5 42q1.38 -2.2 2.75 0t2.75 0t2.75 0t2.75 0"/></svg><span><span class="brand-name">Aldermere</span><span class="brand-sub">Trường Quốc tế, TP.HCM</span></span></a>
+<div class="header-end"><ul class="nav-list"><li><a href="../tin-tuc/">Tin tức</a></li><li><a href="../tuyen-sinh/" aria-current="page">Tuyển sinh</a></li></ul><button class="icon-btn" type="button" data-search aria-label="Tìm kiếm"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6.500"/><path d="M14 14l5.500 5.500"/></svg></button><a class="btn btn-gold" href="../dat-lich-tham-quan/">Đặt lịch tham quan</a><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu"><span>Menu</span></button></div>
+</div></header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động" hidden><a href="../ve-truong/">Về trường</a><a href="../chuong-trinh/">Chương trình</a><a href="../co-so/">Cơ sở</a><a href="../doi-song/">Đời sống</a><a href="../tin-tuc/">Tin tức</a><a href="../tuyen-sinh/">Tuyển sinh</a><a href="../hoc-bong/">Học bổng</a><a href="../lien-he/">Liên hệ</a><a class="btn btn-gold" href="../dat-lich-tham-quan/">Đặt lịch tham quan</a></nav>
+<main id="noi-dung">
+<section class="page-head"><div class="wrap"><div><p class="crumbs"><a href="../">Trang chủ</a></p><h1>Vào Aldermere, từng bước một.</h1></div><div><p class="lead">Trường nhận hồ sơ quanh năm và xếp chỗ theo thứ tự nộp. Từ lúc gửi hồ sơ đến khi có kết quả thường mất hai tuần.</p><div class="btn-row"><a class="btn btn-gold" href="#ung-tuyen">Nộp hồ sơ trực tuyến</a><a class="btn btn-outline-light" href="#dang-ky">Nhận tư vấn</a></div></div></div></section>
+<nav class="subnav" aria-label="Trong trang này"><div class="wrap"><ul><li><a href="#quy-trinh">Quy trình</a></li><li><a href="#hoc-phi">Học phí</a></li><li><a href="#dieu-kien">Điều kiện</a></li><li><a href="#ung-tuyen">Nộp hồ sơ</a></li><li><a href="#ho-so-cua-toi">Hồ sơ của tôi</a></li><li><a href="#faq">Hỏi đáp</a></li><li><a href="#dang-ky">Tư vấn</a></li></ul></div></nav>
+<section class="section" id="quy-trinh"><div class="wrap"><div class="head"><h2>Quy trình</h2></div><ol class="steps "><li><h3>Trò chuyện</h3><p>Một cuộc gọi hoặc buổi gặp khoảng 30 phút với phòng Tuyển sinh.</p></li><li><h3>Nộp hồ sơ</h3><p>Làm trực tuyến, năm phần, có thể lưu nháp rồi quay lại.</p></li><li><h3>Buổi học thử</h3><p>Con học cùng lớp nửa ngày. Từ Lớp 4 có thêm bài đọc và bài toán ngắn.</p></li><li><h3>Nhận kết quả</h3><p>Trong năm ngày làm việc, kèm nhận xét của giáo viên và lộ trình đề xuất.</p></li></ol></div></section>
+<section class="section on-navy" id="hoc-phi"><div class="wrap"><div class="head is-split"><h2>Ước tính học phí</h2><p class="lead">Năm học <span data-school-year></span>. Đây là số liệu minh họa cho bản demo, chưa phải biểu phí chính thức.</p></div><div class="fee" id="tuitionEstimator"><div class="fee-fields"><label>Cấp lớp<select id="tcBand" name="band"><option value="mam-non">Mầm non</option><option value="1-5" selected>Lớp 1–5</option><option value="6-8">Lớp 6–8</option><option value="9-12">Lớp 9–12</option></select></label><label>Lộ trình<select id="tcProgramme" name="programme"><option value="heritage">Heritage</option><option value="horizon" selected>Horizon</option><option value="global">Global</option></select></label><label>Cơ sở<select id="tcCampus" name="campus"><option value="thao-dien">Thảo Điền</option><option value="nam-sai-gon">Nam Sài Gòn</option><option value="vuon-xanh">Vườn Xanh</option><option value="ba-son">Ba Son</option></select></label><label>Thanh toán<select id="tcPlan" name="plan"><option value="one">1 lần / năm</option><option value="two" selected>2 lần / năm</option><option value="four">4 lần / năm</option></select></label><label>Anh chị em đang học<select id="tcSibling" name="sibling"><option value="none">Không có</option><option value="one">Một (giảm 5%)</option><option value="two">Từ hai (giảm 10%)</option></select></label><fieldset class="tc-extras"><legend>Dịch vụ thêm</legend><label><input type="checkbox" name="extras" value="meal"> Bữa ăn bán trú</label><label><input type="checkbox" name="extras" value="bus"> Xe đưa rước</label></fieldset></div><div class="fee-out"><div class="fee-result" id="tcResult" aria-live="polite"><span>Học phí dự kiến</span><strong>Đang tính…</strong></div><div class="fee-actions"><a class="btn btn-gold" id="tcApply" href="#ung-tuyen">Dùng cho hồ sơ</a><a class="btn btn-outline-light" id="tcVisit" href="../dat-lich-tham-quan/">Đặt lịch tham quan</a></div></div></div></div></section>
+<section class="section" id="dieu-kien"><div class="wrap"><div class="head"><h2>Trường xét điều gì</h2></div><div class="rows"><div><h3>Mầm non</h3><p>Con đủ tuổi và sẵn sàng xa bố mẹ nửa ngày. Không có bài kiểm tra.</p></div><div><h3>Lớp 1 đến Lớp 3</h3><p>Buổi học thử và trò chuyện với giáo viên. Không yêu cầu biết đọc trước.</p></div><div><h3>Lớp 4 đến Lớp 9</h3><p>Buổi học thử, bài đọc hiểu và bài toán 40 phút, cùng học bạ hai năm gần nhất.</p></div><div><h3>Lớp 10 đến Lớp 12</h3><p>Thêm bài viết và phỏng vấn, để chắc rằng con theo kịp chương trình cuối cấp.</p></div></div></div></section>
+<section class="section is-mist" id="ung-tuyen"><div class="wrap"><div class="head is-split"><h2>Hồ sơ dự tuyển</h2><p class="lead">Bản nháp được giữ trong tab này. Trường chỉ xem hồ sơ sau khi gia đình bấm nộp.</p></div><div id="applyApp" data-vp-app="apply"></div></div></section>
+<section class="section" id="ho-so-cua-toi"><div class="wrap"><div class="head"><h2>Hồ sơ của tôi</h2></div><div id="myApplications"></div></div></section>
+<section class="section is-mist" id="faq"><div class="wrap split is-top"><h2>Hỏi đáp</h2><div class="faq"><details><summary>Có thể vào giữa năm học không?</summary><p>Có, nếu lớp còn chỗ. Con sẽ có một bạn đồng hành trong bốn tuần đầu.</p></details><details><summary>Khi nào phải đóng phí giữ chỗ?</summary><p>Trong bảy ngày sau khi nhận thư mời nhập học. Khoản này được trừ vào học phí kỳ đầu.</p></details><details><summary>Không đạt buổi học thử thì sao?</summary><p>Trường gửi nhận xét cụ thể và gợi ý những điều con nên chuẩn bị. Gia đình có thể nộp lại sau ba tháng.</p></details><details><summary>Có cần chọn lộ trình ngay không?</summary><p>Chưa cần. Gia đình ghi lộ trình đang nghiêng về, rồi quyết định sau buổi học thử.</p></details></div></div></section>
+<section class="section on-navy" id="dang-ky"><div class="wrap split is-top"><div class="stack"><h2>Hỏi phòng Tuyển sinh</h2><p class="lead">Kể ngắn về con. Một người trong phòng Tuyển sinh sẽ theo gia đình từ câu hỏi đầu tiên đến ngày nhập học.</p><div class="contact-lines"><p><b>Điện thoại</b><a href="tel:02800000100">028 0000 0100</a></p><p><b>Email</b><a href="mailto:tuyensinh@aldermere.example">tuyensinh@aldermere.example</a></p><p><b>Giờ làm việc</b>Thứ Hai đến thứ Bảy, 08:00–17:00</p></div></div>
+<div><div class="intent-switch" role="tablist" aria-label="Nhu cầu của gia đình"><button type="button" role="tab" aria-selected="true" data-intent="inquire">Nhận tư vấn</button><button type="button" role="tab" aria-selected="false" data-intent="visit">Tham quan</button><button type="button" role="tab" aria-selected="false" data-intent="apply">Dự tuyển</button></div><p class="intent-description" id="intentDescription"></p>
+<form class="enquiry" id="enquiryForm" data-form-version="admissions-v3" novalidate><label>Họ và tên phụ huynh<input type="text" name="name" required autocomplete="name"></label><div class="form-two"><label>Số điện thoại<input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label><label>Email (không bắt buộc)<input type="email" name="email" autocomplete="email"></label></div><div class="form-two"><label>Lớp của con<input type="text" name="student" placeholder="Ví dụ: Lớp 3"></label><label>Cơ sở quan tâm<select name="campus"><option value="">Chưa chọn</option><option value="thao-dien">Thảo Điền</option><option value="nam-sai-gon">Nam Sài Gòn</option><option value="vuon-xanh">Vườn Xanh</option><option value="ba-son">Ba Son</option></select></label></div><div class="visit-fields" id="visitFields" hidden><div class="form-two"><label>Hình thức<select name="visitType"><option value="in-person">Đến trường</option><option value="online">Gặp trực tuyến</option></select></label><label>Ngày mong muốn<input type="date" name="date"></label><label>Khung giờ<input type="time" name="time"></label></div></div><div class="form-two"><label>Lộ trình quan tâm<select name="program"><option value="">Chưa chọn</option><option value="heritage">Heritage, song ngữ nền tảng</option><option value="horizon">Horizon, song ngữ quốc tế</option><option value="global">Global, quốc tế toàn phần</option></select></label><label>Gia đình muốn hỏi về<select name="intentReason" required><option value="">Chọn một mục</option><option value="programme">Chương trình học</option><option value="campus">Chọn cơ sở</option><option value="fee">Học phí</option><option value="visit">Tham quan</option><option value="apply">Dự tuyển</option><option value="other">Điều khác</option></select></label></div><label>Lời nhắn (không bắt buộc)<textarea name="note" rows="3"></textarea></label><label class="consent"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Aldermere liên hệ về nhu cầu này và đã đọc <a href="../lien-he/#chinh-sach-bao-mat">chính sách bảo mật</a>.</span></label><p class="field-error" id="formError" role="alert" hidden></p><button type="submit" class="btn btn-gold">Gửi</button><p class="form-msg" id="formMsg" hidden></p></form></div></div></section>
+</main>
+<footer class="footer">
+<div class="colonnade" aria-hidden="true"></div>
+<div class="wrap footer-main"><div class="footer-brand"><a class="brand" href="../" aria-label="Aldermere, trang chủ"><svg viewBox="0 0 46 54" fill="none" stroke="#CDA85B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 2h42v27c0 12.5-9.5 19.4-21 23.4C11.5 48.400 2 41.500 2 29z" stroke-width="1.5"/><path d="M5 5h36v24c0 10.600-8 16.700-18 20.300C13 45.700 5 39.600 5 29z" stroke-width=".6"/><path d="M16.5 28a6.500 6.500 0 0 1 13 0z" fill="#CDA85B" stroke="none"/><path d="M13.49 24.91L8.26 23.21M15.57 21.31L11.48 17.63M18.93 18.86L16.7 13.84M23 18L23 12.5M27.07 18.86L29.3 13.84M30.43 21.31L34.52 17.63M32.51 24.91L37.74 23.21M9 28H37M10.5 33q3.13 -2.2 6.25 0t6.25 0t6.25 0t6.25 0M13.5 37.6q2.38 -2.2 4.75 0t4.75 0t4.75 0t4.75 0M17.5 42q1.38 -2.2 2.75 0t2.75 0t2.75 0t2.75 0"/></svg><span><span class="brand-name">Aldermere</span><span class="brand-sub">Trường Quốc tế, TP.HCM</span></span></a><p>Trường song ngữ và quốc tế từ Mầm non đến Lớp 12, với bốn cơ sở tại TP. Hồ Chí Minh.</p></div>
+<div><h2>Học tập</h2><ul><li><a href="../chuong-trinh/#lo-trinh">Ba lộ trình</a></li><li><a href="../chuong-trinh/#bac-hoc">Bốn bậc học</a></li><li><a href="../find-my-path/">Tìm lộ trình</a></li><li><a href="../tu-van-huong-nghiep/">Cố vấn đại học</a></li><li><a href="../ho-tro-hoc-sinh/">Hỗ trợ học sinh</a></li></ul></div>
+<div><h2>Cơ sở</h2><ul><li><a href="../co-so-thao-dien/">Thảo Điền</a></li><li><a href="../co-so/?chi-tiet=nam-sai-gon">Nam Sài Gòn</a></li><li><a href="../co-so/?chi-tiet=vuon-xanh">Vườn Xanh</a></li><li><a href="../co-so/?chi-tiet=ba-son">Ba Son</a></li></ul></div>
+<div><h2>Tuyển sinh</h2><ul><li><a href="../tuyen-sinh/#quy-trinh">Quy trình</a></li><li><a href="../tuyen-sinh/#hoc-phi">Học phí</a></li><li><a href="../hoc-bong/">Học bổng</a></li><li><a href="../dat-lich-tham-quan/">Đặt lịch tham quan</a></li><li><a href="../tuyen-sinh/#ung-tuyen">Nộp hồ sơ</a></li></ul></div>
+<div><h2>Nhà trường</h2><ul><li><a href="../ve-truong/">Về Aldermere</a></li><li><a href="../cuu-hoc-sinh/">Cựu học sinh</a></li><li><a href="../tuyen-dung/">Tuyển dụng</a></li><li><a href="../lien-he/">Liên hệ</a></li><li><a href="../design-system/">Hệ thiết kế</a></li><li><a href="../sitemap/">Sơ đồ trang</a></li></ul></div></div>
+<div class="wrap footer-end"><p>Aldermere là một trường hư cấu, được dựng cho portfolio thiết kế. Ảnh minh họa từ <a href="https://unsplash.com/license" rel="noopener">Unsplash</a>; huy hiệu, sơ đồ và hình kiến trúc do tác giả tự vẽ.</p><p>© 2026 Đỗ Anh Nghĩa</p></div>
+</footer>
+<script src="../assets/js/data.js?v=2"></script>
+<script src="../assets/js/core.js?v=2"></script>
+<script src="../assets/js/site.js?v=2"></script>
+<script src="../assets/js/enquiry.js?v=2"></script>
+<script src="../assets/js/flows.js?v=2"></script>
 </body>
 </html>

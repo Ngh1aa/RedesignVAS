@@ -1,5 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/ve-vas/:path*", "destination": "/ve-truong/", "permanent": false },
+    { "source": "/vong-quanh-vas/:path*", "destination": "/doi-song/", "permanent": false },
+    { "source": "/co-so-riverside/:path*", "destination": "/co-so-thao-dien/", "permanent": false },
+    { "source": "/component-states/:path*", "destination": "/design-system/", "permanent": false },
+    { "source": "/user-flow/:path*", "destination": "/sitemap/", "permanent": false },
+    { "source": "/prototype/:path*", "destination": "/", "permanent": false },
+    { "source": "/site/:path*", "destination": "/", "permanent": false }
+  ]
 }

@@ -1,287 +1,55 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trường Quốc tế Việt Úc (VAS) — Một hành trình cho cả cuộc đời</title>
-  <meta name="description" content="Trường Quốc tế Việt Úc (VAS): hệ thống chuẩn Cambridge lớn nhất TP.HCM, 20 năm dẫn đầu khối song ngữ, đào tạo xuyên cấp 16 năm với 3 lộ trình CAPI, CAP, CEP trên 6 cơ sở." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=footer-deep-20260821" />
-<link rel="stylesheet" href="assets/motion-system.css?v=20260825" />
-<script defer src="assets/motion-system.js?v=20260825"></script>
-<link rel="stylesheet" href="assets/vas-prototype.css?v=20261113" /><link rel="stylesheet" href="assets/contrast-aa-20261113.css?v=20261113b" /></head>
-<body id="top">
-
-  <!-- HEADER -->
-  <header class="header" id="header">
-    <div class="header-inner">
-      <a href="#top" class="logo" aria-label="Trường Quốc tế Việt Úc (VAS) — Trang chủ">
-        <span class="logo-pill"><img src="assets/vas-wordmark.svg" alt="Trường Quốc tế Việt Úc (VAS)" /></span>
-      </a>
-      <nav class="nav" id="nav"></nav>
-      <div class="header-actions">
-        <button class="icon-btn" aria-label="Tìm kiếm">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        </button>
-        <a href="tuyen-sinh/?intent=inquire#dang-ky" class="btn btn-red header-cta" data-track="header_inquiry_click">Nhận tư vấn</a>
-        <button class="burger" id="burger" aria-label="Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="mega" id="mega"></div>
-    <div class="mobile-menu" id="mobileMenu"></div>
-  </header>
-
-  <main>
-    <!-- 01 HERO -->
-    <section class="hero">
-      <img src="https://images.unsplash.com/photo-1728743264694-4ac39fa29385?w=1900&h=1300&fit=crop&auto=format&q=80" alt="Học sinh VAS cùng nhau học tập trong lớp" />
-      <div class="hero-overlay"></div>
-      <div class="grain" style="position:absolute;inset:0;opacity:.4"></div>
-      <div class="hero-inner animate-rise">
-        <span class="eyebrow light">Trường Quốc tế Việt Úc — VAS</span>
-        <h1>Nơi mỗi đứa trẻ khám phá <span class="italic">khả năng thật sự của mình.</span></h1>
-        <p>Một nền giáo dục quốc tế được thiết kế để mỗi học sinh được học, trưởng thành và tỏa sáng — từ ngày đầu đến trường đến cánh cửa đại học của tương lai.</p>
-        <div class="hero-cta">
-          <a href="tuyen-sinh/?intent=inquire#dang-ky" class="btn btn-light" data-track="hero_inquiry_click">Nhận tư vấn</a>
-          <a href="#why" class="btn btn-outline-light" data-track="hero_explore_click">Khám phá VAS</a>
-        </div>
-        <div class="hero-tag">Khám phá, Thấu hiểu, Tin tưởng, Ghé thăm</div>
-      </div>
-    </section>
-
-    <!-- 02 PROOF -->
-    <section class="section bg-paper border-b-line">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Vì sao phụ huynh chọn VAS</span>
-          <h2>Những con số chỉ có ý nghĩa khi phía sau là một câu chuyện thật.</h2>
-        </div>
-        <div class="proof-grid" id="proofGrid"></div>
-        <div class="proof-strip reveal">
-          <b>Hệ thống chuẩn Cambridge lớn nhất TP.HCM</b>
-          <span class="divider"></span><span>Nhiều thủ khoa thế giới &amp; Việt Nam</span>
-          <span class="divider"></span><span>Cựu học sinh tại 200+ đại học toàn cầu</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 WHY -->
-    <section class="section bg-paper-deep" id="why">
-      <div class="wrap">
-        <div class="why-head reveal">
-          <h2>Không chỉ là một ngôi trường.<span class="block">Một hành trình cho cả cuộc đời.</span></h2>
-          <p>VAS kết hợp tinh hoa của giáo dục quốc tế và trái tim của giáo dục Việt Nam — để con bạn trưởng thành thành một người trẻ bản lĩnh, ham học hỏi và vững vàng.</p>
-        </div>
-        <div class="card-grid" id="diffGrid"></div>
-      </div>
-    </section>
-
-    <!-- 04 JOURNEY -->
-    <section class="section bg-red" id="education">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow light">Hành trình học tập</span>
-          <h2>Một lộ trình liền mạch, <span class="italic text-gold">trưởng thành cùng con bạn.</span></h2>
-        </div>
-        <div class="stage-grid" id="stageGrid"></div>
-        <div class="prog-wrap reveal">
-          <div>
-            <p class="prog-intro">Ba lộ trình Cambridge. Chọn mức độ quốc tế phù hợp cho hành trình của con — chúng tôi sẽ đồng hành để bạn tìm ra lựa chọn đúng.</p>
-            <div class="prog-tabs" id="progTabs"></div>
-          </div>
-          <div class="prog-panel" id="progPanel"></div>
-                </div>
-        <div role="group" class="journey-actions reveal" aria-label="Khám phá lộ trình">
-          <a href="chuong-trinh/#so-sanh" class="text-link light">So sánh CEP, CAP, CAPI <span aria-hidden="true">→</span></a>
-          <a href="find-my-path/" class="text-link light">Tìm lộ trình phù hợp <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-    <!-- 05 LEARN -->
-    <section class="section bg-paper">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Học sinh học như thế nào</span>
-          <h2>Việc học vượt xa <span class="italic text-red">khỏi bốn bức tường lớp học.</span></h2>
-        </div>
-        <div class="montage">
-          <figure class="fig fig-a reveal">
-            <img src="https://images2.thanhnien.vn/zoom/1200_630/Uploaded/quochung.qc/2021_05_16/vas/mak_9426_CZMU.jpg" alt="Học sinh và giáo viên cùng khám phá một thí nghiệm khoa học" />
-            <figcaption class="fig-cap"><h4>Tìm tòi thật, khám phá thật</h4><p>Những giờ khoa học nơi học sinh tự đặt câu hỏi — và tự tìm ra câu trả lời.</p></figcaption>
-          </figure>
-          <figure class="fig fig-b reveal">
-            <img src="https://s3.ap-southeast-1.amazonaws.com/images.vasapi.mangoads.vn/uploads/2020/05/27/1590547805.jpg" alt="Giáo viên hướng dẫn học sinh tại bàn học" />
-            <figcaption class="fig-cap"><h4>Đồng hành, không áp đặt</h4></figcaption>
-          </figure>
-          <div class="learn-note reveal">
-            <p class="q">“Con tôi thực sự sẽ học như thế nào?”</p>
-            <p>Học qua dự án, phòng thí nghiệm, nghệ thuật, thể thao và phục vụ cộng đồng — mỗi ngày là sự cân bằng giữa tính học thuật và không gian để con được là chính mình.</p>
-            <div class="chips"><span>STEM</span><span>Nghệ thuật</span><span>Thể thao</span><span>Công nghệ</span><span>Hợp tác</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 PEOPLE -->
-    <section class="section bg-paper-deep">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Những con người</span>
-          <h2>Những người thầy đứng sau <span class="italic text-red">hành trình của con bạn.</span></h2>
-        </div>
-        <div class="people-grid" id="peopleGrid"></div>
-      </div>
-    </section>
-
-    <!-- 07 LIFE -->
-    <section class="section bg-paper" id="life">
-      <div class="wrap">
-        <div class="life-grid">
-          <div class="life-copy">
-            <div class="reveal">
-              <span class="eyebrow">Vòng quanh VAS</span>
-              <h2 style="margin-top:20px;font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.03">Một ngày <span class="italic text-red">của con tại VAS.</span></h2>
-              <p>Từ lời chào đầu tiên đến cái vẫy tay tạm biệt, mỗi giờ trong ngày được thiết kế để cân bằng giữa thử thách, sự quan tâm và niềm vui được là một đứa trẻ.</p>
-            </div>
-            <div class="life-img reveal">
-              <img src="https://kiemtruong.vn/upload/hinhbaiviet/images/2022/Thang-09/07-09/070922_vas_1.jpg" alt="Học sinh cùng nhau vui cười ngoài trời" />
-            </div>
-          </div>
-          <ol class="timeline reveal" id="timeline"></ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 CAMPUS -->
-    <section class="section bg-red" id="campuses">
-      <div class="wrap">
-        <div class="campus-head reveal">
-          <div>
-            <span class="eyebrow light">Các cơ sở</span>
-            <h2 style="margin-top:20px;font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.03">Không gian được tạo nên <span class="italic text-gold">cho những khả năng.</span></h2>
-          </div>
-          <p>6 cơ sở trên khắp TP.HCM — mỗi nơi mang một cá tính riêng, cùng chung một chuẩn mực. Khám phá cơ sở gần gia đình bạn nhất.</p>
-        </div>
-        <div class="campus-body">
-          <div class="campus-feature reveal" id="campusFeature"></div>
-          <ul class="campus-list reveal" id="campusList"></ul>
-                </div>
-        <div class="campus-finder-entry reveal"><a href="co-so/#tim-co-so" class="text-link light">Tìm cơ sở phù hợp <span aria-hidden="true">→</span></a></div>
-      </div>
-    </section>
-    <!-- 09 STORIES -->
-    <section class="section bg-paper" id="stories">
-      <div class="wrap">
-        <div class="stories-head reveal">
-          <div class="section-head">
-            <span class="eyebrow">Câu chuyện học sinh</span>
-            <h2>Gặp gỡ học sinh của chúng tôi.</h2>
-          </div>
-          <a href="tin-tuc/">Đọc hành trình của các em →</a>
-        </div>
-        <div class="stories-grid" id="storiesGrid"></div>
-      </div>
-    </section>
-
-    <!-- 10 OUTCOMES -->
-    <section class="section bg-red outcomes">
-      <img src="https://images.unsplash.com/photo-1758270703648-1559ddc68a22?w=1800&h=900&fit=crop&auto=format&q=80" alt="Học sinh VAS trong ngày tốt nghiệp" />
-      <div class="wrap">
-        <div class="reveal" style="max-width:48rem">
-          <span class="eyebrow light">Kết quả đầu ra</span>
-          <h2>Giáo dục VAS sẽ đưa con bạn <span class="italic text-gold">đi đến đâu?</span></h2>
-          <p class="lead">Từ VAS ra thế giới. Cựu học sinh của chúng tôi theo học tại các đại học hàng đầu ở Úc, Anh, Bắc Mỹ và châu Á — với bản lĩnh để tỏa sáng khi các em đặt chân đến.</p>
-        </div>
-        <div class="outcomes-grid" id="outcomesGrid"></div>
-      </div>
-    </section>
-
-    <!-- 11 VOICES -->
-    <section class="section bg-paper-deep">
-      <div class="voices">
-        <div class="reveal">
-          <span class="eyebrow">Tiếng nói phụ huynh</span>
-          <h2>Lắng nghe các gia đình VAS.</h2>
-        </div>
-        <div class="reveal">
-          <div class="voice-tabs" id="voiceTabs"></div>
-          <blockquote class="voice-quote" id="voiceQuote"></blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12 ADMISSIONS -->
-    <section class="section bg-red admissions" id="admissions">
-      <div class="wrap">
-        <div class="reveal" style="max-width:42rem">
-          <span class="eyebrow light">Tuyển sinh</span>
-          <h2>Bước tiếp theo <span class="italic text-gold">bắt đầu từ đây.</span></h2>
-          <p class="lead">Không áp lực, không rối rắm thủ tục — chỉ một lộ trình rõ ràng, ấm áp từ câu hỏi đầu tiên đến ngày đầu tiên đến trường.</p>
-        </div>
-        <div class="steps" id="stepsGrid"></div>
-        <div class="admissions-cta reveal">
-          <a href="tuyen-sinh/?intent=inquire#dang-ky" class="btn btn-light">Nhận tư vấn</a>
-          <a href="dat-lich-tham-quan/" class="btn btn-outline-light">Tham quan VAS</a>
-          <a href="tuyen-sinh/?intent=apply#dang-ky" class="btn btn-outline-light">Đăng ký dự tuyển</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13 NEWS -->
-    <section class="section bg-paper">
-      <div class="wrap">
-        <div class="news-grid">
-          <div>
-            <div class="news-top reveal">
-              <div class="section-head">
-                <span class="eyebrow">Tin tức &amp; sự kiện</span>
-                <h2>Những điều đang diễn ra tại VAS.</h2>
-              </div>
-              <a href="tin-tuc/" class="news-all">Xem tất cả →</a>
-            </div>
-            <div class="articles" id="articlesGrid"></div>
-          </div>
-          <div class="events reveal">
-            <div class="top"><h3>Sự kiện sắp tới</h3><a href="tin-tuc/">Tất cả sự kiện</a></div>
-            <ul id="eventsList"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <span class="mark"><img src="assets/vas-wordmark.svg" alt="Trường Quốc tế Việt Úc (VAS)" /></span>
-          <p>Không chỉ là một ngôi trường. Là một hành trình cho cả cuộc đời của con.</p>
-          <a href="tuyen-sinh/?intent=inquire#dang-ky" class="btn btn-light">Nhận tư vấn →</a>
-        </div>
-        <div class="footer-cols" id="footerCols"></div>
-      </div>
-      <div class="footer-bottom">
-        <div class="addr">
-          <p><b>Công ty Cổ phần Giáo dục Quốc tế Việt Úc</b></p>
-          <p>Trụ sở chính: 594 Ba Tháng Hai, Phường 14, Quận 10, TP.HCM</p>
-          <p>Hotline: 0911 267 755. Email: admissions@vas.edu.vn</p>
-        </div>
-        <p>© 2026 Trường Quốc tế Việt Úc (VAS). Bảo lưu mọi quyền.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- STICKY BAR -->
-  <div class="sticky-bar">
-    <a href="tel:0911267755" class="call">Gọi tư vấn</a>
-    <a href="dat-lich-tham-quan/" class="visit">Tham quan VAS</a>
-  </div>
-
-  <script src="script.js?v=ui-feedback-v0.13.0"></script>
-<script defer src="assets/vas-prototype-data.js?v=20261113"></script><script defer src="assets/vas-prototype.js?v=20261113"></script><script defer src="assets/vas-prototype-flows.js?v=20261113"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trường Quốc tế Aldermere | Song ngữ và quốc tế từ Mầm non đến Lớp 12</title>
+<meta name="description" content="Aldermere là trường quốc tế song ngữ tại TP.HCM, từ Mầm non đến Lớp 12, với ba lộ trình học và bốn cơ sở.">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="canonical" href="https://redesign-vas.vercel.app/">
+<meta property="og:title" content="Trường Quốc tế Aldermere | Song ngữ và quốc tế từ Mầm non đến Lớp 12">
+<meta property="og:description" content="Aldermere là trường quốc tế song ngữ tại TP.HCM, từ Mầm non đến Lớp 12, với ba lộ trình học và bốn cơ sở.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/serif-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/flows.css?v=2">
+</head>
+<body data-base="">
+<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+<header class="header"><div class="wrap header-inner">
+<nav aria-label="Chính"><ul class="nav-list"><li><a href="ve-truong/">Về trường</a></li><li><a href="chuong-trinh/">Chương trình</a></li><li><a href="co-so/">Cơ sở</a></li><li><a href="doi-song/">Đời sống</a></li></ul></nav>
+<a class="brand" href="./" aria-label="Trường Quốc tế Aldermere, trang chủ"><svg viewBox="0 0 46 54" fill="none" stroke="#CDA85B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 2h42v27c0 12.5-9.5 19.4-21 23.4C11.5 48.400 2 41.500 2 29z" stroke-width="1.5"/><path d="M5 5h36v24c0 10.600-8 16.700-18 20.300C13 45.700 5 39.600 5 29z" stroke-width=".6"/><path d="M16.5 28a6.500 6.500 0 0 1 13 0z" fill="#CDA85B" stroke="none"/><path d="M13.49 24.91L8.26 23.21M15.57 21.31L11.48 17.63M18.93 18.86L16.7 13.84M23 18L23 12.5M27.07 18.86L29.3 13.84M30.43 21.31L34.52 17.63M32.51 24.91L37.74 23.21M9 28H37M10.5 33q3.13 -2.2 6.25 0t6.25 0t6.25 0t6.25 0M13.5 37.6q2.38 -2.2 4.75 0t4.75 0t4.75 0t4.75 0M17.5 42q1.38 -2.2 2.75 0t2.75 0t2.75 0t2.75 0"/></svg><span><span class="brand-name">Aldermere</span><span class="brand-sub">Trường Quốc tế, TP.HCM</span></span></a>
+<div class="header-end"><ul class="nav-list"><li><a href="tin-tuc/">Tin tức</a></li><li><a href="tuyen-sinh/">Tuyển sinh</a></li></ul><button class="icon-btn" type="button" data-search aria-label="Tìm kiếm"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6.500"/><path d="M14 14l5.500 5.500"/></svg></button><a class="btn btn-gold" href="dat-lich-tham-quan/">Đặt lịch tham quan</a><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu"><span>Menu</span></button></div>
+</div></header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động" hidden><a href="ve-truong/">Về trường</a><a href="chuong-trinh/">Chương trình</a><a href="co-so/">Cơ sở</a><a href="doi-song/">Đời sống</a><a href="tin-tuc/">Tin tức</a><a href="tuyen-sinh/">Tuyển sinh</a><a href="hoc-bong/">Học bổng</a><a href="lien-he/">Liên hệ</a><a class="btn btn-gold" href="dat-lich-tham-quan/">Đặt lịch tham quan</a></nav>
+<main id="noi-dung">
+<section class="hero"><div class="hero-photo photo"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1800&amp;auto=format&amp;q=78" alt="Thư viện buổi tối với kệ sách cao và dãy đèn vàng" fetchpriority="high" width="1800" height="1665"></div>
+<div class="wrap"><h1>Trao con một nền học vấn <em>để đi trọn đời.</em></h1><p class="lead">Aldermere là trường song ngữ và quốc tế từ Mầm non đến Lớp 12. Mỗi lớp tối đa 18 học sinh, với ba lộ trình để gia đình chọn đúng nhịp của con.</p><div class="btn-row"><a class="btn btn-gold" href="dat-lich-tham-quan/">Đặt lịch tham quan</a><a class="btn btn-outline-light" href="find-my-path/">Tìm lộ trình cho con</a></div></div></section>
+<nav class="tasks" aria-label="Việc gia đình thường làm"><div class="wrap"><ul><li><a href="find-my-path/"><strong>Tìm lộ trình</strong><span>Hai câu hỏi, có gợi ý ngay</span></a></li><li><a href="co-so/"><strong>Chọn cơ sở</strong><span>Bốn nơi, lọc theo bậc học</span></a></li><li><a href="tuyen-sinh/#hoc-phi"><strong>Ước tính học phí</strong><span>Theo lớp, lộ trình và cơ sở</span></a></li><li><a href="tuyen-sinh/#ung-tuyen"><strong>Nộp hồ sơ</strong><span>Năm bước, lưu nháp được</span></a></li></ul></div></nav>
+<section class="section"><div class="wrap split"><div class="framed"><span class="photo"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1000&amp;h=1250&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=500&amp;h=625&amp;fit=crop&amp;auto=format&amp;q=75 500w, https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1000&amp;h=1250&amp;fit=crop&amp;auto=format&amp;q=75 1000w" sizes="(max-width: 860px) 100vw, 760px" width="1000" height="1250" alt="Kệ gỗ với những hàng sách bìa da cũ" loading="lazy" decoding="async"></span></div><div class="stack"><h2>Lớp nhỏ để giáo viên biết từng em.</h2><p class="lead">Ở Aldermere, giáo viên chủ nhiệm đi cùng một lớp trong hai năm. Thầy cô biết con đọc sách gì, ngại điều gì và đang tiến bộ ở đâu, rồi trao đổi với gia đình bốn lần mỗi năm học.</p><dl class="ledger"><div><dt>Học sinh tối đa mỗi lớp</dt><dd>18</dd></div><div><dt>Học sinh trên một giáo viên</dt><dd>7</dd></div><div><dt>Giờ đọc sách mỗi tuần</dt><dd>4</dd></div><div><dt>Năm giáo viên đi cùng một lớp</dt><dd>2</dd></div></dl><div class="link-row"><a class="text-link" href="ve-truong/">Cách trường làm việc</a></div></div></div></section>
+<section class="section on-navy"><div class="wrap"><div class="head is-split"><h2>Ba lộ trình, khác nhau ở ngôn ngữ và đích đến.</h2><p class="lead">Không lộ trình nào cao hơn lộ trình nào. Điều cần quyết định là con sẽ học bằng ngôn ngữ nào và gia đình muốn mở cánh cửa đại học nào.</p></div><div class="paths"><article class="path"><h3>Heritage<small>Song ngữ nền tảng</small></h3><div class="stack"><p>Giữ trọn chương trình Việt Nam và nâng tiếng Anh lên mức học thuật.</p><a class="text-link" href="chuong-trinh/?program=heritage#heritage">Xem lộ trình Heritage</a></div><div class="meter"><span>Khoảng 35% thời lượng bằng tiếng Anh</span><div class="meter-bar"><i style="width:35%"></i></div></div></article><article class="path"><h3>Horizon<small>Song ngữ quốc tế</small></h3><div class="stack"><p>Học song song hai chương trình; Toán, Khoa học và Tiếng Anh theo khung quốc tế.</p><a class="text-link" href="chuong-trinh/?program=horizon#horizon">Xem lộ trình Horizon</a></div><div class="meter"><span>Khoảng 55% thời lượng bằng tiếng Anh</span><div class="meter-bar"><i style="width:55%"></i></div></div></article><article class="path"><h3>Global<small>Quốc tế toàn phần</small></h3><div class="stack"><p>Các môn dạy bằng tiếng Anh, vẫn giữ giờ Tiếng Việt và Việt Nam học mỗi tuần.</p><a class="text-link" href="chuong-trinh/?program=global#global">Xem lộ trình Global</a></div><div class="meter"><span>Khoảng 80% thời lượng bằng tiếng Anh</span><div class="meter-bar"><i style="width:80%"></i></div></div></article></div><div class="btn-row"><a class="btn btn-gold" href="find-my-path/">Tìm lộ trình cho con</a><a class="btn btn-outline-light" href="chuong-trinh/#so-sanh">So sánh chi tiết</a></div></div></section>
+<section class="section"><div class="wrap"><div class="head"><h2>Từ góc chơi đến phòng nghiên cứu.</h2></div><div class="stages"><article class="stage"><span class="photo"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&amp;h=534&amp;fit=crop&amp;auto=format&amp;q=75 400w, https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75 800w" sizes="(max-width: 860px) 100vw, 760px" width="800" height="1067" alt="Bé ngồi ở bàn học, giơ chiếc máy ảnh đồ chơi lên trước mặt" loading="lazy" decoding="async"></span><h3>Mầm non</h3><p class="age">2–5 tuổi</p><p>Học qua chơi, với vườn, bếp trẻ em và hai giáo viên trong mỗi lớp.</p></article><article class="stage"><span class="photo"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&amp;h=534&amp;fit=crop&amp;auto=format&amp;q=75 400w, https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75 800w" sizes="(max-width: 860px) 100vw, 760px" width="800" height="1067" alt="Chồng sách, quả táo và bút chì màu trên bàn gỗ" loading="lazy" decoding="async"></span><h3>Tiểu học</h3><p class="age">6–10 tuổi</p><p>Đọc, viết và tính toán vững ở cả hai ngôn ngữ.</p></article><article class="stage"><span class="photo"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&amp;h=534&amp;fit=crop&amp;auto=format&amp;q=75 400w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75 800w" sizes="(max-width: 860px) 100vw, 760px" width="800" height="1067" alt="Bình thủy tinh và ống nhỏ giọt trên bàn thí nghiệm" loading="lazy" decoding="async"></span><h3>Trung học cơ sở</h3><p class="age">11–14 tuổi</p><p>Mỗi học kỳ có một dự án liên môn, trình bày trước hội đồng.</p></article><article class="stage"><span class="photo"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&amp;h=534&amp;fit=crop&amp;auto=format&amp;q=75 400w, https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&amp;h=1067&amp;fit=crop&amp;auto=format&amp;q=75 800w" sizes="(max-width: 860px) 100vw, 760px" width="800" height="1067" alt="Bóng lưng một học sinh đeo ba lô đi giữa hai kệ sách" loading="lazy" decoding="async"></span><h3>Trung học phổ thông</h3><p class="age">15–18 tuổi</p><p>Chọn môn chuyên sâu, có cố vấn đại học riêng từ Lớp 10.</p></article></div></div></section>
+<section class="section is-mist"><div class="wrap"><div class="head is-split"><h2>Bốn cơ sở, mỗi nơi một tính cách.</h2><p class="lead">Vườn Xanh dành cho những năm đầu đời, Ba Son dành cho bậc trung học. Thảo Điền và Nam Sài Gòn dạy đủ mọi bậc.</p></div><div class="campus-panels"><a class="campus-panel" href="co-so-thao-dien/"><span class="photo"><img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1562774053-701939374585?w=550&amp;h=500&amp;fit=crop&amp;auto=format&amp;q=75 550w, https://images.unsplash.com/photo-1562774053-701939374585?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75 1100w" sizes="(max-width: 860px) 100vw, 760px" width="1100" height="1000" alt="" loading="lazy" decoding="async"></span><div><h3>Thảo Điền</h3><p>TP. Thủ Đức, 2–18 tuổi</p><p class="more">Khu học xá chính bên sông: thư viện hai tầng, nhà hát 420 chỗ, sân cỏ.</p></div></a><a class="campus-panel" href="co-so/?chi-tiet=nam-sai-gon"><span class="photo"><img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=550&amp;h=500&amp;fit=crop&amp;auto=format&amp;q=75 550w, https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75 1100w" sizes="(max-width: 860px) 100vw, 760px" width="1100" height="1000" alt="" loading="lazy" decoding="async"></span><div><h3>Nam Sài Gòn</h3><p>Quận 7, 2–18 tuổi</p><p class="more">Khu khoa học, xưởng chế tạo và nhà thi đấu quanh một sân trong.</p></div></a><a class="campus-panel" href="co-so/?chi-tiet=vuon-xanh"><span class="photo"><img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=550&amp;h=500&amp;fit=crop&amp;auto=format&amp;q=75 550w, https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75 1100w" sizes="(max-width: 860px) 100vw, 760px" width="1100" height="1000" alt="" loading="lazy" decoding="async"></span><div><h3>Vườn Xanh</h3><p>Gò Vấp, 2–11 tuổi</p><p class="more">Dành riêng cho Mầm non và Tiểu học, lớp nào cũng mở ra vườn.</p></div></a><a class="campus-panel" href="co-so/?chi-tiet=ba-son"><span class="photo"><img src="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=550&amp;h=500&amp;fit=crop&amp;auto=format&amp;q=75 550w, https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=1100&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75 1100w" sizes="(max-width: 860px) 100vw, 760px" width="1100" height="1000" alt="" loading="lazy" decoding="async"></span><div><h3>Ba Son</h3><p>Quận 1, 11–18 tuổi</p><p class="more">Bậc trung học trong một tòa nhà gạch cải tạo giữa trung tâm.</p></div></a></div></div></section>
+<section class="band"><span class="photo"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75" srcset="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&amp;h=500&amp;fit=crop&amp;auto=format&amp;q=75 900w, https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&amp;h=1000&amp;fit=crop&amp;auto=format&amp;q=75 1800w" sizes="(max-width: 860px) 100vw, 760px" width="1800" height="1000" alt="Bảy học sinh mặc lễ phục tốt nghiệp tung mũ lúc hoàng hôn" loading="lazy" decoding="async"></span><div class="wrap"><div class="stack"><h2>Ngày ra trường, mỗi em Lớp 12<br>trao một cuốn sách cho một em Lớp 1.</h2><p class="lead">Đó là cuốn sách đã thay đổi cách em nghĩ, kèm lời đề tặng viết tay. Em nhỏ giữ nó đến ngày tốt nghiệp của chính mình.</p><div class="btn-row"><a class="btn btn-gold" href="tu-van-huong-nghiep/">Cố vấn đại học ở Aldermere</a></div></div></div></section>
+<section class="section"><div class="wrap"><div class="head is-split"><h2>Chuyện ở trường</h2><div class="link-row"><a class="text-link" href="tin-tuc/">Tất cả tin tức</a></div></div><div class="news-grid" data-latest-news></div></div></section>
+<section class="section is-mist"><div class="wrap split is-top"><div class="stack"><h2>Gặp nhà trường</h2><p class="lead">Ngày hội tham quan, tọa đàm và những buổi diễn mở cửa cho gia đình.</p></div><ul class="events" data-events="4"></ul></div></section>
+<section class="section"><div class="wrap"><div class="head"><h2>Bốn bước để con vào học.</h2></div><ol class="steps "><li><h3>Trò chuyện</h3><p>Kể cho phòng Tuyển sinh về con và điều gia đình mong đợi.</p></li><li><h3>Tham quan</h3><p>Dự một phần giờ học ở bậc con sẽ vào.</p></li><li><h3>Đánh giá</h3><p>Một buổi học thử để hiểu con đang ở đâu, không xếp hạng.</p></li><li><h3>Nhập học</h3><p>Giữ chỗ, hoàn tất hồ sơ và gặp giáo viên chủ nhiệm.</p></li></ol><div class="btn-row"><a class="btn btn-primary" href="tuyen-sinh/">Xem quy trình tuyển sinh</a><a class="btn btn-outline" href="hoc-bong/">Tìm hiểu học bổng</a></div></div></section>
+</main>
+<footer class="footer">
+<div class="colonnade" aria-hidden="true"></div>
+<div class="wrap footer-main"><div class="footer-brand"><a class="brand" href="./" aria-label="Aldermere, trang chủ"><svg viewBox="0 0 46 54" fill="none" stroke="#CDA85B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 2h42v27c0 12.5-9.5 19.4-21 23.4C11.5 48.400 2 41.500 2 29z" stroke-width="1.5"/><path d="M5 5h36v24c0 10.600-8 16.700-18 20.300C13 45.700 5 39.600 5 29z" stroke-width=".6"/><path d="M16.5 28a6.500 6.500 0 0 1 13 0z" fill="#CDA85B" stroke="none"/><path d="M13.49 24.91L8.26 23.21M15.57 21.31L11.48 17.63M18.93 18.86L16.7 13.84M23 18L23 12.5M27.07 18.86L29.3 13.84M30.43 21.31L34.52 17.63M32.51 24.91L37.74 23.21M9 28H37M10.5 33q3.13 -2.2 6.25 0t6.25 0t6.25 0t6.25 0M13.5 37.6q2.38 -2.2 4.75 0t4.75 0t4.75 0t4.75 0M17.5 42q1.38 -2.2 2.75 0t2.75 0t2.75 0t2.75 0"/></svg><span><span class="brand-name">Aldermere</span><span class="brand-sub">Trường Quốc tế, TP.HCM</span></span></a><p>Trường song ngữ và quốc tế từ Mầm non đến Lớp 12, với bốn cơ sở tại TP. Hồ Chí Minh.</p></div>
+<div><h2>Học tập</h2><ul><li><a href="chuong-trinh/#lo-trinh">Ba lộ trình</a></li><li><a href="chuong-trinh/#bac-hoc">Bốn bậc học</a></li><li><a href="find-my-path/">Tìm lộ trình</a></li><li><a href="tu-van-huong-nghiep/">Cố vấn đại học</a></li><li><a href="ho-tro-hoc-sinh/">Hỗ trợ học sinh</a></li></ul></div>
+<div><h2>Cơ sở</h2><ul><li><a href="co-so-thao-dien/">Thảo Điền</a></li><li><a href="co-so/?chi-tiet=nam-sai-gon">Nam Sài Gòn</a></li><li><a href="co-so/?chi-tiet=vuon-xanh">Vườn Xanh</a></li><li><a href="co-so/?chi-tiet=ba-son">Ba Son</a></li></ul></div>
+<div><h2>Tuyển sinh</h2><ul><li><a href="tuyen-sinh/#quy-trinh">Quy trình</a></li><li><a href="tuyen-sinh/#hoc-phi">Học phí</a></li><li><a href="hoc-bong/">Học bổng</a></li><li><a href="dat-lich-tham-quan/">Đặt lịch tham quan</a></li><li><a href="tuyen-sinh/#ung-tuyen">Nộp hồ sơ</a></li></ul></div>
+<div><h2>Nhà trường</h2><ul><li><a href="ve-truong/">Về Aldermere</a></li><li><a href="cuu-hoc-sinh/">Cựu học sinh</a></li><li><a href="tuyen-dung/">Tuyển dụng</a></li><li><a href="lien-he/">Liên hệ</a></li><li><a href="design-system/">Hệ thiết kế</a></li><li><a href="sitemap/">Sơ đồ trang</a></li></ul></div></div>
+<div class="wrap footer-end"><p>Aldermere là một trường hư cấu, được dựng cho portfolio thiết kế. Ảnh minh họa từ <a href="https://unsplash.com/license" rel="noopener">Unsplash</a>; huy hiệu, sơ đồ và hình kiến trúc do tác giả tự vẽ.</p><p>© 2026 Đỗ Anh Nghĩa</p></div>
+</footer>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/core.js?v=2"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/flows.js?v=2"></script>
 </body>
 </html>
